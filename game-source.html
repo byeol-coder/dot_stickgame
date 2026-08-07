@@ -151,6 +151,24 @@
     .btn[aria-pressed="true"] { border-color: var(--glow); background: #1b2c22; color: var(--glow-soft); }
     #connectBtn.btn.small { border-radius: 999px; background: rgba(20,32,26,0.55); backdrop-filter: blur(10px); }
 
+    /* ── 언어 토글 (닷게임즈 공용 패턴: ko/en 2언어 → ko/en/ja 3언어로 확장,
+       구조는 그대로 재사용하고 색상만 이 게임 고유 테마(--panel/--line/--amber)로) ── */
+    .lang-row { width: 100%; max-width: 420px; margin: 6px auto 0; }
+    .lang-row__label {
+      display: block; font-family: var(--font-body); font-size: 11px; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--ink-dim); text-align: center; margin-bottom: 8px;
+    }
+    .lang-seg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px; width: 100%; }
+    .lang-seg .lang-btn {
+      flex: 1; border: none; background: transparent; color: var(--ink-dim);
+      font-family: var(--font-body); font-size: 13px; font-weight: 600; padding: 8px 6px;
+      border-radius: 999px; cursor: pointer; min-height: 38px;
+      transition: background .15s, color .15s;
+    }
+    .lang-seg .lang-btn:hover { color: var(--ink); }
+    .lang-seg .lang-btn.on { background: var(--amber); color: #1c1815; }
+    .lang-seg .lang-btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
         /* ── 인트로(타이틀) 화면 — 전체 화면 오프닝 ──────────────────────── */
     .intro-screen {
       position: fixed; inset: 0; z-index: 10;
@@ -1687,11 +1705,11 @@
       <header>
         <span class="badge">
           <span class="dots" aria-hidden="true"><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></span>
-          DOT INC. · 닷게임즈
+          <span data-i18n="brand.tag">DOT INC. · 닷게임즈</span>
         </span>
         <span class="spacer"></span>
-        <span class="dp-status" id="dpStatus">닷패드 미연결</span>
-        <button class="btn small" id="connectBtn" type="button">닷패드 연결</button>
+        <span class="dp-status" id="dpStatus" data-i18n="dp.headerLabel">닷패드 미연결</span>
+        <button class="btn small" id="connectBtn" type="button" data-i18n="btn.dpConnect">닷패드 연결</button>
       </header>
 
       <!-- ── 시작 화면 ─────────────────────────────────────────────── -->
@@ -1707,62 +1725,71 @@
         <header class="intro-topbar">
           <span class="intro-brand badge">
             <span class="dots" aria-hidden="true"><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></span>
-            DOT INC. · 닷게임즈
+            <span data-i18n="brand.tag">DOT INC. · 닷게임즈</span>
           </span>
-          <span class="intro-device" aria-label="닷패드 연결 상태">
+          <span class="intro-device" data-i18n-aria="intro.deviceAria" aria-label="닷패드 연결 상태">
             <span class="device-status is-disconnected" aria-live="polite">
               <span class="device-status__dot" aria-hidden="true"></span>
-              <span class="dp-status" id="introDpStatus">미연결</span>
+              <span class="dp-status" id="introDpStatus" data-i18n="dp.disconnected">미연결</span>
             </span>
-            <button class="ui-btn ui-btn--utility" id="introConnectBtn" type="button">연결</button>
+            <button class="ui-btn ui-btn--utility" id="introConnectBtn" type="button" data-i18n="btn.connectShort">연결</button>
           </span>
         </header>
 
         <main class="intro-shell">
           <div class="intro-content intro-content-panel">
-            <p class="intro-eyebrow">전략 놀이 · 촉각 게임</p>
+            <p class="intro-eyebrow" data-i18n="title.eyebrow">전략 놀이 · 촉각 게임</p>
             <h1 class="intro-title" id="titleH1">
               <span class="intro-title__ko">닷 스틱</span>
               <span class="intro-title__en">DOT STICK</span>
             </h1>
-            <h2 class="intro-tagline">빛을 모아, 마지막 <span class="intro-tagline__phrase">한 줄기까지 가져오세요.</span></h2>
-            <p class="intro-summary">탐험가 닷과 번갈아 스틱을 가져가며 마지막 빛을 차지하는 단순한 전략 놀이입니다.</p>
+            <h2 class="intro-tagline" data-i18n-html="title.tagline">빛을 모아, 마지막 <span class="intro-tagline__phrase">한 줄기까지 가져오세요.</span></h2>
+            <p class="intro-summary" data-i18n="title.summary">탐험가 닷과 번갈아 스틱을 가져가며 마지막 빛을 차지하는 단순한 전략 놀이입니다.</p>
 
-            <aside class="intro-rule-card" aria-label="게임 규칙">
+            <aside class="intro-rule-card" data-i18n-aria="rule.ariaLabel" aria-label="게임 규칙">
               <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
                 <path d="M6 6v20M16 6v20M26 6v20" stroke-linecap="round" />
                 <path d="M3 8h6M13 8h6M23 8h6" stroke-linecap="round" opacity=".7" />
               </svg>
-              <p>한 번에 1~2개의 스틱을 가져가며, 마지막 스틱을 가져간 사람이 승리합니다.</p>
+              <p data-i18n="rule.text">한 번에 1~2개의 스틱을 가져가며, 마지막 스틱을 가져간 사람이 승리합니다.</p>
             </aside>
 
             <button class="intro-start" id="startBtn" type="button">
-              <span class="intro-start__label">게임 시작</span>
+              <span class="intro-start__label" data-i18n="btn.startLabel">게임 시작</span>
               <kbd class="intro-start__key" aria-hidden="true">Enter</kbd>
             </button>
 
+            <div class="lang-row" role="group" aria-labelledby="langLabelTitle">
+              <span class="lang-row__label" id="langLabelTitle" data-i18n="lang.label">언어 · Language · 言語</span>
+              <div class="lang-seg">
+                <button type="button" class="lang-btn on" data-lang="ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" onclick="setLang('en')">English</button>
+                <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false" onclick="setLang('ja')">日本語</button>
+              </div>
+            </div>
+
             <fieldset class="intro-difficulty">
               <legend class="intro-difficulty__legend">
-                <span>난이도 선택</span>
-                <span class="intro-difficulty__hint">화살표로 변경</span>
+                <span data-i18n="diff.legend">난이도 선택</span>
+                <span class="intro-difficulty__hint" data-i18n="diff.hint">화살표로 변경</span>
               </legend>
-              <div class="intro-difficulty__options" role="radiogroup" aria-label="난이도 선택">
-                <button class="diff intro-difficulty__button" data-diff="easy"   type="button" role="radio" aria-checked="false"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5"/><path d="M12 12.5C12 9 9.4 6.8 6 6.8c0 3.5 2.6 5.7 6 5.7Z"/><path d="M12 11.5c0-3 2.2-5 5.2-5 0 3-2.2 5-5.2 5Z"/></svg></span><span>연습</span></button>
-                <button class="diff intro-difficulty__button" data-diff="normal" type="button" role="radio" aria-checked="true"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5l10 10"/><path d="M14 6l5-1.5L17.5 10"/><path d="M19.5 4.5l-10 10"/><path d="M10 6L5 4.5 6.5 10"/><path d="M6 17l2.5-2.5M18 17l-2.5-2.5"/></svg></span><span>대결</span></button>
-                <button class="diff intro-difficulty__button" data-diff="hard"   type="button" role="radio" aria-checked="false"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></svg></span><span>고수</span></button>
+              <div class="intro-difficulty__options" role="radiogroup" data-i18n-aria="diff.legend" aria-label="난이도 선택">
+                <button class="diff intro-difficulty__button" data-diff="easy"   type="button" role="radio" aria-checked="false"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8.5"/><path d="M12 12.5C12 9 9.4 6.8 6 6.8c0 3.5 2.6 5.7 6 5.7Z"/><path d="M12 11.5c0-3 2.2-5 5.2-5 0 3-2.2 5-5.2 5Z"/></svg></span><span data-i18n="diff.easy">연습</span></button>
+                <button class="diff intro-difficulty__button" data-diff="normal" type="button" role="radio" aria-checked="true"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4.5l10 10"/><path d="M14 6l5-1.5L17.5 10"/><path d="M19.5 4.5l-10 10"/><path d="M10 6L5 4.5 6.5 10"/><path d="M6 17l2.5-2.5M18 17l-2.5-2.5"/></svg></span><span data-i18n="diff.normal">대결</span></button>
+                <button class="diff intro-difficulty__button" data-diff="hard"   type="button" role="radio" aria-checked="false"><span class="ico difficulty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></svg></span><span data-i18n="diff.hard">고수</span></button>
               </div>
             </fieldset>
 
-            <div class="intro-actions" aria-label="보조 메뉴">
-              <button class="ui-btn ui-btn--secondary intro-utility" id="introHelpBtn" type="button">게임 방법</button>
-              <button class="ui-btn ui-btn--ghost intro-utility" id="accessibilityToggleBtn" type="button" aria-expanded="false" aria-controls="introAccessibilityPanel">접근성 설정</button>
+            <div class="intro-actions" data-i18n-aria="menu.ariaLabel" aria-label="보조 메뉴">
+              <button class="ui-btn ui-btn--secondary intro-utility" id="introHelpBtn" type="button" data-i18n="btn.help">게임 방법</button>
+              <button class="ui-btn ui-btn--ghost intro-utility" id="accessibilityToggleBtn" type="button" aria-expanded="false" aria-controls="introAccessibilityPanel" data-i18n="btn.accessibility">접근성 설정</button>
             </div>
 
             <div class="accessibility-panel" id="introAccessibilityPanel" hidden>
-              <p class="accessibility-panel__title">접근성 설정</p>
-              <button class="ui-btn ui-btn--ghost intro-utility" id="introReplayBtn" type="button">안내 다시 듣기</button>
-              <button class="ui-btn ui-btn--ghost intro-utility" id="highContrastBtn" type="button" aria-pressed="false">고대비 모드 켜기</button>
-              <button class="ui-btn ui-btn--ghost intro-utility" id="voiceDetailBtn" type="button" aria-pressed="false">안내: 자세히</button>
+              <p class="accessibility-panel__title" data-i18n="btn.accessibility">접근성 설정</p>
+              <button class="ui-btn ui-btn--ghost intro-utility" id="introReplayBtn" type="button" data-i18n="btn.replayGuide">안내 다시 듣기</button>
+              <button class="ui-btn ui-btn--ghost intro-utility" id="highContrastBtn" type="button" aria-pressed="false" data-i18n="btn.hcOn">고대비 모드 켜기</button>
+              <button class="ui-btn ui-btn--ghost intro-utility" id="voiceDetailBtn" type="button" aria-pressed="false" data-i18n="btn.voiceDetailFull">안내: 자세히</button>
             </div>
           </div>
           <div class="intro-visual-space" aria-hidden="true"></div>
@@ -1770,28 +1797,28 @@
 
         <div class="intro-controls">
           <span class="control-guide intro-controls__hints">
-            <span><b>키보드</b> <code>← →</code> 난이도 · <code>Enter</code> 시작 · <code>F3</code> 도움말</span>
-            <span><b>닷패드</b> 패닝키 좌·우로 선택 · 기능키 3으로 시작</span>
+            <span data-i18n-html="controls.titleKeyboard"><b>키보드</b> <code>← →</code> 난이도 · <code>Enter</code> 시작 · <code>F3</code> 도움말</span>
+            <span data-i18n-html="controls.titleDotpad"><b>닷패드</b> 패닝키 좌·우로 선택 · 기능키 3으로 시작</span>
           </span>
         </div>
       </section>
 
       <!-- ── 플레이 화면 ───────────────────────────────────────────── -->
 <section id="screenPlay" class="hidden" aria-labelledby="playH">
-        <h2 id="playH" class="sr-only" tabindex="-1">닷 스틱 놀이 진행</h2>
+        <h2 id="playH" class="sr-only" tabindex="-1" data-i18n="play.title">닷 스틱 놀이 진행</h2>
         <div class="play-topbar">
           <span class="badge play-brand" aria-hidden="true">
             <span class="dots"><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></span>
-            DOT INC. · 닷게임즈
+            <span data-i18n="brand.tag">DOT INC. · 닷게임즈</span>
           </span>
-          <div class="play-utilities" aria-label="게임 유틸리티">
-            <button class="ui-btn ui-btn--utility play-help" id="playHelpBtn" type="button">도움말 <span class="keycap" aria-hidden="true">F3</span></button>
+          <div class="play-utilities" data-i18n-aria="play.utilAria" aria-label="게임 유틸리티">
+            <button class="ui-btn ui-btn--utility play-help" id="playHelpBtn" type="button" data-i18n-html="btn.playHelp">도움말 <span class="keycap" aria-hidden="true">F3</span></button>
             <div id="playVoiceSlot"></div>
           </div>
         </div>
         <div class="stage">
           <div class="play-turn">
-            <span class="turn-tag" id="turnTag">당신 차례</span>
+            <span class="turn-tag" id="turnTag" data-i18n="turn.you">당신 차례</span>
           </div>
 
           <!-- 빛의 스틱 무대: 게임의 주인공 오브젝트. 장식 레이어라 aria-hidden —
@@ -1804,15 +1831,15 @@
 
           <div class="preview-wrap">
             <div class="preview-head">
-              <span class="preview-cap">닷패드 미리보기</span>
+              <span class="preview-cap" data-i18n="preview.cap">닷패드 미리보기</span>
               <span class="preview-head__side">
                 <span class="result-tactile__resolution">60 × 40</span>
                 <button class="ui-btn ui-btn--ghost preview-toggle" id="previewToggleBtn" type="button"
-                  aria-expanded="false" aria-controls="pins">미리보기 펼치기</button>
+                  aria-expanded="false" aria-controls="pins" data-i18n="preview.toggleExpand">미리보기 펼치기</button>
               </span>
             </div>
             <canvas id="pins" width="420" height="280" role="img"
-              aria-label="빛나는 스틱 미리보기"></canvas>
+              data-i18n-aria="pins.ariaLabelInit" aria-label="빛나는 스틱 미리보기"></canvas>
             <div class="last-light" aria-hidden="true">
               <span class="last-light__halo"></span>
               <svg class="last-light__stick" viewBox="0 0 44 128" xmlns="http://www.w3.org/2000/svg" role="presentation">
@@ -1835,23 +1862,23 @@
               </svg>
             </div>
             <div class="preview-actions" aria-label="닷패드 미리보기 조작">
-              <button class="ui-btn ui-btn--secondary" id="playConnectBtn" type="button"><span class="dp-status" id="playDpStatus">미연결</span> · 연결</button>
-              <button class="ui-btn ui-btn--ghost" id="playTactileReplayBtn" type="button">촉각 다시 출력 <span class="keycap" aria-hidden="true">F2</span></button>
+              <button class="ui-btn ui-btn--secondary" id="playConnectBtn" type="button"><span class="dp-status" id="playDpStatus" data-i18n="dp.disconnected">미연결</span> · <span data-i18n="btn.connectShort">연결</span></button>
+              <button class="ui-btn ui-btn--ghost" id="playTactileReplayBtn" type="button" data-i18n-html="btn.tactileReplay">촉각 다시 출력 <span class="keycap" aria-hidden="true">F2</span></button>
             </div>
           </div>
 
           <div class="play-status">
-            <span class="count-big" id="countBig">10</span><span class="count-cap">개 남음</span>
+            <span class="count-big" id="countBig">10</span><span class="count-cap" data-i18n="count.suffix">개 남음</span>
           </div>
 
           <section class="play-action-group" aria-labelledby="playActionTitle">
-            <h3 class="play-action-title" id="playActionTitle">몇 개를 가져갈까요?</h3>
-            <div class="choices" role="group" aria-label="가져갈 스틱 개수 선택">
-              <button class="choice" id="choice1" type="button" aria-pressed="true" aria-label="스틱 1개 가져가기">
-                <span class="n">1개</span>
+            <h3 class="play-action-title" id="playActionTitle" data-i18n="action.title">몇 개를 가져갈까요?</h3>
+            <div class="choices" role="group" data-i18n-aria="choices.groupAria" aria-label="가져갈 스틱 개수 선택">
+              <button class="choice" id="choice1" type="button" aria-pressed="true" data-i18n-aria="choice.aria1" aria-label="스틱 1개 가져가기">
+                <span class="n" data-i18n="choice.n1">1개</span>
               </button>
-              <button class="choice" id="choice2" type="button" aria-pressed="false" aria-label="스틱 2개 가져가기">
-                <span class="n">2개</span>
+              <button class="choice" id="choice2" type="button" aria-pressed="false" data-i18n-aria="choice.aria2" aria-label="스틱 2개 가져가기">
+                <span class="n" data-i18n="choice.n2">2개</span>
               </button>
             </div>
             <button class="confirm-btn" id="takeBtn" type="button">
@@ -1862,7 +1889,7 @@
           <p class="status-line" id="statusLine"></p>
 
           <div class="control-guide" style="justify-content:center">
-            <span><code>← →</code> 개수 이동 · <code>Enter</code> 선택 · <code>F2</code> 촉각 다시 · <code>F3</code> 도움말</span>
+            <span data-i18n-html="controls.playHint"><code>← →</code> 개수 이동 · <code>Enter</code> 선택 · <code>F2</code> 촉각 다시 · <code>F3</code> 도움말</span>
           </div>
         </div>
       </section>
@@ -1886,47 +1913,47 @@
             <p id="resultText" class="result-description">탐험가 닷이 마지막 빛을 먼저 발견했어요. 하지만 이번 탐험에서 빛의 규칙을 알아냈습니다.</p>
             <aside class="result-secret" aria-labelledby="resultSecretTitle">
               <span class="result-secret__symbol" aria-hidden="true">✦</span>
-              <div><strong id="resultSecretTitle">빛의 비밀</strong><p id="resultHint">3의 배수가 열쇠예요. 상대에게 3·6·9개의 스틱을 남겨 보세요.</p></div>
+              <div><strong id="resultSecretTitle" data-i18n="result.secretTitle">빛의 비밀</strong><p id="resultHint">3의 배수가 열쇠예요. 상대에게 3·6·9개의 스틱을 남겨 보세요.</p></div>
             </aside>
           </article>
           <aside class="result-tactile" aria-labelledby="tactileResultTitle">
             <header class="result-tactile__header">
-              <div><strong id="tactileResultTitle">손끝으로 확인하기</strong><span>닷패드 촉각 결과</span></div>
+              <div><strong id="tactileResultTitle" data-i18n="result.tactileHeaderTitle">손끝으로 확인하기</strong><span data-i18n="result.tactileHeaderSub">닷패드 촉각 결과</span></div>
               <span class="result-tactile__resolution">60 × 40</span>
             </header>
             <div class="result-tactile__display">
               <span class="result-tactile__scan" aria-hidden="true"></span>
-              <canvas id="pinsR" width="420" height="280" role="img" aria-label="게임 결과를 나타내는 촉각 문양"></canvas>
+              <canvas id="pinsR" width="420" height="280" role="img" data-i18n-aria="result.pinsAriaDefault" aria-label="게임 결과를 나타내는 촉각 문양"></canvas>
               <span class="result-tactile__glow" aria-hidden="true"></span>
             </div>
-            <p id="tactileDescription">다음 도전을 알려 주는 촉각 문양을 손끝으로 확인해 보세요.</p>
+            <p id="tactileDescription" data-i18n="result.tactileDescDefault">다음 도전을 알려 주는 촉각 문양을 손끝으로 확인해 보세요.</p>
             <button type="button" class="result-tactile__replay" id="tactileReplayBtn">
-              <span aria-hidden="true">⟳</span> 닷패드로 다시 출력 <span class="result-tactile__replay-hint" aria-hidden="true">F2</span>
+              <span aria-hidden="true">⟳</span> <span data-i18n-html="result.tactileReplayBtn">닷패드로 다시 출력 <span class="result-tactile__replay-hint" aria-hidden="true">F2</span></span>
             </button>
           </aside>
           <div class="result-actions">
             <button type="button" class="result-action result-action--primary" id="againBtn">
-              <span class="result-action__icon" aria-hidden="true">↻</span><span><strong id="againLabel">다시 도전하기</strong><small>Enter · 닷패드 기능키 3</small></span>
+              <span class="result-action__icon" aria-hidden="true">↻</span><span><strong id="againLabel">다시 도전하기</strong><small data-i18n="result.againHint">Enter · 닷패드 기능키 3</small></span>
             </button>
             <button type="button" class="result-action result-action--secondary" id="changeDiffBtn">
-              <span class="result-action__icon" aria-hidden="true">◆</span><span><strong>난이도 바꾸기</strong><small>새로운 탐험 준비</small></span>
+              <span class="result-action__icon" aria-hidden="true">◆</span><span><strong data-i18n="result.changeDiffLabel">난이도 바꾸기</strong><small data-i18n="result.changeDiffHint">새로운 탐험 준비</small></span>
             </button>
-            <button type="button" class="result-action result-action--quiet" id="replayResultBtn"><span aria-hidden="true">◖))</span> 결과 다시 듣기</button>
+            <button type="button" class="result-action result-action--quiet" id="replayResultBtn"><span aria-hidden="true">◖))</span> <span data-i18n="result.replayResultBtn">결과 다시 듣기</span></button>
           </div>
         </div>
-        <footer class="result-controls" aria-label="결과 화면 조작 안내">
-          <span><strong>키보드</strong> <kbd>←</kbd><kbd>→</kbd> 메뉴 이동 · <kbd>Enter</kbd> 선택 · <kbd>F1</kbd> 다시 듣기 · <kbd>F2</kbd> 촉각 다시</span>
-          <span class="result-controls__divider" aria-hidden="true"></span><span><strong>닷패드</strong> 패닝키 이동 · 기능키 3 선택</span>
+        <footer class="result-controls" data-i18n-aria="result.controlsAria" aria-label="결과 화면 조작 안내">
+          <span data-i18n-html="result.footerKeyboard"><strong>키보드</strong> <kbd>←</kbd><kbd>→</kbd> 메뉴 이동 · <kbd>Enter</kbd> 선택 · <kbd>F1</kbd> 다시 듣기 · <kbd>F2</kbd> 촉각 다시</span>
+          <span class="result-controls__divider" aria-hidden="true"></span><span data-i18n-html="result.footerDotpad"><strong>닷패드</strong> 패닝키 이동 · 기능키 3 선택</span>
         </footer>
       </section>
 
-      <footer>닷 스틱 · 마지막 빛을 가져라 — 시각장애인을 위한 촉각 놀이</footer>
+      <footer data-i18n="footer.tagline">닷 스틱 · 마지막 빛을 가져라 — 시각장애인을 위한 촉각 놀이</footer>
     </div>
   </div>
 
-  <div class="voice-controls" role="group" aria-label="게임 음성 설정">
-    <button class="voice-control" id="voiceStopBtn" type="button">내레이션 멈추기</button>
-    <button class="voice-control" id="voiceToggleBtn" type="button" aria-pressed="false">안내 음성 끄기</button>
+  <div class="voice-controls" role="group" data-i18n-aria="voice.groupAria" aria-label="게임 음성 설정">
+    <button class="voice-control" id="voiceStopBtn" type="button" data-i18n="voice.stop">내레이션 멈추기</button>
+    <button class="voice-control" id="voiceToggleBtn" type="button" aria-pressed="false" data-i18n="voice.toggleOff">안내 음성 끄기</button>
     <button class="voice-control" id="voiceRateBtn" type="button">읽기 속도: 보통</button>
   </div>
 
@@ -1939,41 +1966,41 @@
     <div class="modal__backdrop" id="helpBackdrop" aria-hidden="true"></div>
     <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" tabindex="-1">
       <div class="modal__head">
-        <h2 class="modal__title" id="helpModalTitle">게임 방법</h2>
-        <button class="modal__close ui-btn ui-btn--ghost" id="helpCloseBtn" type="button" aria-label="게임 방법 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <h2 class="modal__title" id="helpModalTitle" data-i18n="help.title">게임 방법</h2>
+        <button class="modal__close ui-btn ui-btn--ghost" id="helpCloseBtn" type="button" data-i18n-aria="help.closeAria" aria-label="게임 방법 닫기"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </div>
       <div class="modal__body">
         <section aria-labelledby="helpGoalTitle">
-          <h3 id="helpGoalTitle" class="modal__subtitle">목표</h3>
-          <p>빛나는 닷 스틱 10개에서 당신과 탐험가 닷(컴퓨터)이 번갈아 1개 또는 2개를 가져갑니다. <b>마지막 스틱을 가져가는 사람이 이깁니다.</b></p>
+          <h3 id="helpGoalTitle" class="modal__subtitle" data-i18n="help.goalTitle">목표</h3>
+          <p data-i18n-html="help.goalText">빛나는 닷 스틱 10개에서 당신과 탐험가 닷(컴퓨터)이 번갈아 1개 또는 2개를 가져갑니다. <b>마지막 스틱을 가져가는 사람이 이깁니다.</b></p>
         </section>
         <section aria-labelledby="helpDiffTitle">
-          <h3 id="helpDiffTitle" class="modal__subtitle">난이도와 닷패드 연결</h3>
-          <p><b>연습</b>은 탐험가 닷이 무작위로 움직여 규칙 익히기에 좋고, <b>대결</b>은 이길 때도 실수할 때도 있는 균형 잡힌 상대, <b>고수</b>는 항상 필승 수만 두는 최적 플레이어예요.<br />상단의 <b>연결</b> 버튼은 실제 닷패드(점자 디스플레이) 기기와 블루투스로 연결해, 화면의 촉각 그래픽을 손끝으로도 확인할 수 있게 해줘요. 기기가 없어도 화면만으로 게임을 즐길 수 있습니다.</p>
+          <h3 id="helpDiffTitle" class="modal__subtitle" data-i18n="help.diffTitle">난이도와 닷패드 연결</h3>
+          <p data-i18n-html="help.diffText"><b>연습</b>은 탐험가 닷이 무작위로 움직여 규칙 익히기에 좋고, <b>대결</b>은 이길 때도 실수할 때도 있는 균형 잡힌 상대, <b>고수</b>는 항상 필승 수만 두는 최적 플레이어예요.<br />상단의 <b>연결</b> 버튼은 실제 닷패드(점자 디스플레이) 기기와 블루투스로 연결해, 화면의 촉각 그래픽을 손끝으로도 확인할 수 있게 해줘요. 기기가 없어도 화면만으로 게임을 즐길 수 있습니다.</p>
         </section>
         <section aria-labelledby="helpCtrlTitle">
-          <h3 id="helpCtrlTitle" class="modal__subtitle">조작 방법</h3>
+          <h3 id="helpCtrlTitle" class="modal__subtitle" data-i18n="help.ctrlTitle">조작 방법</h3>
           <table class="modal__table">
-            <thead><tr><th scope="col">동작</th><th scope="col">키보드</th><th scope="col">닷패드</th></tr></thead>
+            <thead><tr><th scope="col" data-i18n="help.thAction">동작</th><th scope="col" data-i18n="help.thKeyboard">키보드</th><th scope="col" data-i18n="help.thDotpad">닷패드</th></tr></thead>
             <tbody>
-              <tr><th scope="row">개수 선택 (1↔2)</th><td>← →</td><td>패닝키 좌·우</td></tr>
-              <tr><th scope="row">가져가기 · 선택</th><td>Enter</td><td>기능키 3</td></tr>
-              <tr><th scope="row">상태 다시 듣기</th><td>F1</td><td>기능키 4</td></tr>
-              <tr><th scope="row">촉각 다시 출력</th><td>F2</td><td>—</td></tr>
-              <tr><th scope="row">게임 방법 열기</th><td>F3</td><td>—</td></tr>
-              <tr><th scope="row">새 게임</th><td>F4</td><td>—</td></tr>
-              <tr><th scope="row">닫기 · 이전</th><td>Esc</td><td>—</td></tr>
+              <tr><th scope="row" data-i18n="help.row1">개수 선택 (1↔2)</th><td>← →</td><td data-i18n="help.dpLeftRight">패닝키 좌·우</td></tr>
+              <tr><th scope="row" data-i18n="help.row2">가져가기 · 선택</th><td>Enter</td><td data-i18n="help.dpFn3">기능키 3</td></tr>
+              <tr><th scope="row" data-i18n="help.row3">상태 다시 듣기</th><td>F1</td><td data-i18n="help.dpFn4">기능키 4</td></tr>
+              <tr><th scope="row" data-i18n="help.row4">촉각 다시 출력</th><td>F2</td><td data-i18n="help.dpNone">—</td></tr>
+              <tr><th scope="row" data-i18n="help.row5">게임 방법 열기</th><td>F3</td><td data-i18n="help.dpNone">—</td></tr>
+              <tr><th scope="row" data-i18n="help.row6">새 게임</th><td>F4</td><td data-i18n="help.dpNone">—</td></tr>
+              <tr><th scope="row" data-i18n="help.row7">닫기 · 이전</th><td>Esc</td><td data-i18n="help.dpNone">—</td></tr>
             </tbody>
           </table>
         </section>
         <section aria-labelledby="helpTipTitle">
-          <h3 id="helpTipTitle" class="modal__subtitle">전략과 접근성</h3>
-          <p>상대에게 3의 배수(3·6·9개)를 남기면 유리해요. 왼쪽 아래 <b>접근성 설정</b>에서 음성·속도·고대비를 바꿀 수 있어요. 이 창은 화살표나 탭으로 이동하고 엔터로 실행합니다.</p>
+          <h3 id="helpTipTitle" class="modal__subtitle" data-i18n="help.tipTitle">전략과 접근성</h3>
+          <p data-i18n-html="help.tipText">상대에게 3의 배수(3·6·9개)를 남기면 유리해요. 왼쪽 아래 <b>접근성 설정</b>에서 음성·속도·고대비를 바꿀 수 있어요. 이 창은 화살표나 탭으로 이동하고 엔터로 실행합니다.</p>
         </section>
       </div>
       <div class="modal__foot">
-        <button class="ui-btn ui-btn--secondary" id="helpSpeakBtn" type="button">음성으로 듣기</button>
-        <button class="ui-btn ui-btn--primary modal__primary" id="helpDoneBtn" type="button">닫고 계속 (Esc)</button>
+        <button class="ui-btn ui-btn--secondary" id="helpSpeakBtn" type="button" data-i18n="help.speakBtn">음성으로 듣기</button>
+        <button class="ui-btn ui-btn--primary modal__primary" id="helpDoneBtn" type="button" data-i18n="help.doneBtn">닫고 계속 (Esc)</button>
       </div>
     </div>
   </div>
@@ -1990,8 +2017,287 @@
     var params = new URLSearchParams(location.search);
     var IS_EMBED = params.get('embed') === '1';
     document.documentElement.classList.toggle('embed-mode', IS_EMBED);
-    // 현재 UI 문장은 모두 한국어이므로 lang 쿼리와 무관하게 한국어 음성을 사용한다.
+    // ── 다국어(ko/en/ja) ───────────────────────────────────────────────────
+    // 닷게임즈 공용 패턴(발소리 등)과 동일한 구조: I18N 딕셔너리 + t()/tf() +
+    // data-i18n* 속성 + applyI18n()/setLang(). 비주얼 테마(숲/글로우)는 그대로 두고
+    // 구조·동작만 다른 게임들과 통일한다.
+    var TTS_LANG_TAG = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP' };
     var LANG = 'ko';
+    try {
+      var _qLang = params.get('lang');
+      var _storedLang = null;
+      try { _storedLang = localStorage.getItem('dotstick.lang'); } catch (e2) {}
+      if (_qLang === 'ko' || _qLang === 'en' || _qLang === 'ja') LANG = _qLang;
+      else if (_storedLang === 'ko' || _storedLang === 'en' || _storedLang === 'ja') LANG = _storedLang;
+    } catch (e) {}
+
+    var I18N = {
+      'lang.label': { ko: '언어 · Language · 言語', en: '언어 · Language · 言語', ja: '언어 · Language · 言語' },
+      'brand.tag': { ko: 'DOT INC. · 닷게임즈', en: 'DOT INC. · Dot Games', ja: 'DOT INC. · ドットゲームズ' },
+      'dp.headerLabel': { ko: '닷패드 미연결', en: 'Dot Pad not connected', ja: 'ドットパッド未接続' },
+      'btn.dpConnect': { ko: '닷패드 연결', en: 'Connect Dot Pad', ja: 'ドットパッドに接続' },
+      'btn.connectShort': { ko: '연결', en: 'Connect', ja: '接続' },
+      'intro.deviceAria': { ko: '닷패드 연결 상태', en: 'Dot Pad connection status', ja: 'ドットパッド接続状態' },
+      'dp.connected': { ko: '연결됨', en: 'Connected', ja: '接続済み' },
+      'dp.disconnected': { ko: '미연결', en: 'Not connected', ja: '未接続' },
+      'dp.connecting': { ko: '닷패드 연결 중', en: 'Connecting Dot Pad…', ja: 'ドットパッド接続中…' },
+      'dp.ariaLabelTemplate': { ko: '닷패드 {0}', en: 'Dot Pad {0}', ja: 'ドットパッド {0}' },
+      'title.eyebrow': { ko: '전략 놀이 · 촉각 게임', en: 'Strategy Game · Tactile Game', ja: '戦略ゲーム・タクタイルゲーム' },
+      'title.tagline': {
+        ko: '빛을 모아, 마지막 <span class="intro-tagline__phrase">한 줄기까지 가져오세요.</span>',
+        en: 'Gather the light — <span class="intro-tagline__phrase">take even the very last ray.</span>',
+        ja: '光を集めて、<span class="intro-tagline__phrase">最後の一筋まで手にしよう。</span>'
+      },
+      'title.summary': { ko: '탐험가 닷과 번갈아 스틱을 가져가며 마지막 빛을 차지하는 단순한 전략 놀이입니다.', en: 'Take turns with Explorer Dot removing sticks — whoever takes the last light wins this simple strategy game.', ja: '探検家ドットと交代でスティックを取り、最後の光を手にするシンプルな戦略ゲームです。' },
+      'rule.ariaLabel': { ko: '게임 규칙', en: 'Game rules', ja: 'ゲームルール' },
+      'rule.text': { ko: '한 번에 1~2개의 스틱을 가져가며, 마지막 스틱을 가져간 사람이 승리합니다.', en: 'Take 1 or 2 sticks per turn — whoever takes the last stick wins.', ja: '一度に1〜2本のスティックを取り、最後のスティックを取った人が勝ちます。' },
+      'btn.startLabel': { ko: '게임 시작', en: 'Start Game', ja: 'ゲーム開始' },
+      'diff.legend': { ko: '난이도 선택', en: 'Choose difficulty', ja: '難易度を選択' },
+      'diff.hint': { ko: '화살표로 변경', en: 'Change with arrow keys', ja: '矢印キーで変更' },
+      'diff.easy': { ko: '연습', en: 'Practice', ja: '練習' },
+      'diff.normal': { ko: '대결', en: 'Match', ja: '対戦' },
+      'diff.hard': { ko: '고수', en: 'Expert', ja: '達人' },
+      'menu.ariaLabel': { ko: '보조 메뉴', en: 'More options', ja: '補助メニュー' },
+      'btn.help': { ko: '게임 방법', en: 'How to Play', ja: '遊び方' },
+      'btn.accessibility': { ko: '접근성 설정', en: 'Accessibility Settings', ja: 'アクセシビリティ設定' },
+      'btn.replayGuide': { ko: '안내 다시 듣기', en: 'Replay Instructions', ja: '案内をもう一度聞く' },
+      'btn.hcOn': { ko: '고대비 모드 켜기', en: 'Turn On High Contrast', ja: '高コントラストモードを ON' },
+      'btn.hcOff': { ko: '고대비 모드 끄기', en: 'Turn Off High Contrast', ja: '高コントラストモードを OFF' },
+      'btn.voiceDetailFull': { ko: '안내: 자세히', en: 'Guidance: Detailed', ja: '案内: 詳しく' },
+      'btn.voiceDetailBrief': { ko: '안내: 간단히', en: 'Guidance: Brief', ja: '案内: 簡単に' },
+      'controls.titleKeyboard': {
+        ko: '<b>키보드</b> <code>← →</code> 난이도 · <code>Enter</code> 시작 · <code>F3</code> 도움말',
+        en: '<b>Keyboard</b> <code>← →</code> difficulty · <code>Enter</code> start · <code>F3</code> help',
+        ja: '<b>キーボード</b> <code>← →</code> 難易度 ・<code>Enter</code> 開始 ・<code>F3</code> ヘルプ'
+      },
+      'controls.titleDotpad': {
+        ko: '<b>닷패드</b> 패닝키 좌·우로 선택 · 기능키 3으로 시작',
+        en: '<b>Dot Pad</b> Panning keys select · Function key 3 starts',
+        ja: '<b>ドットパッド</b> パンニングキー左右で選択 ・ファンクションキー3で開始'
+      },
+      'play.title': { ko: '닷 스틱 놀이 진행', en: 'Dot Stick game in progress', ja: 'ドットスティック進行中' },
+      'play.utilAria': { ko: '게임 유틸리티', en: 'Game utilities', ja: 'ゲームユーティリティ' },
+      'btn.playHelp': { ko: '도움말 <span class="keycap" aria-hidden="true">F3</span>', en: 'Help <span class="keycap" aria-hidden="true">F3</span>', ja: 'ヘルプ <span class="keycap" aria-hidden="true">F3</span>' },
+      'turn.you': { ko: '당신 차례', en: 'Your turn', ja: 'あなたの番' },
+      'turn.dot': { ko: '탐험가 닷 차례', en: "Explorer Dot's turn", ja: '探検家ドットの番' },
+      'turn.youShort': { ko: '당신', en: 'you', ja: 'あなた' },
+      'turn.dotShort': { ko: '탐험가 닷', en: 'Explorer Dot', ja: '探検家ドット' },
+      'turn.thinking': { ko: '탐험가 닷이 고민 중…', en: 'Explorer Dot is thinking…', ja: '探検家ドットが考え中…' },
+      'preview.cap': { ko: '닷패드 미리보기', en: 'Dot Pad Preview', ja: 'ドットパッド プレビュー' },
+      'preview.toggleExpand': { ko: '미리보기 펼치기', en: 'Expand Preview', ja: 'プレビューを開く' },
+      'preview.toggleCollapse': { ko: '미리보기 접기', en: 'Collapse Preview', ja: 'プレビューを閉じる' },
+      'pins.ariaLabelInit': { ko: '빛나는 스틱 미리보기', en: 'Glowing stick preview', ja: '光るスティックのプレビュー' },
+      'pins.ariaLabel': { ko: '남은 스틱 {0}개, {1} 차례, 현재 선택 {2}개', en: '{0} sticks remaining, {1}’s turn, {2} currently selected', ja: '残り{0}本、{1}の番、現在{2}本選択中' },
+      'pins.ariaLabelLast': { ko: ', 마지막 빛이 중앙에 나타났습니다', en: ', the last light has appeared in the center', ja: '、最後の光が中央に現れました' },
+      'btn.tactileReplay': { ko: '촉각 다시 출력 <span class="keycap" aria-hidden="true">F2</span>', en: 'Resend Tactile <span class="keycap" aria-hidden="true">F2</span>', ja: 'タクタイルを再送信 <span class="keycap" aria-hidden="true">F2</span>' },
+      'count.suffix': { ko: '개 남음', en: ' left', ja: '本 残り' },
+      'action.title': { ko: '몇 개를 가져갈까요?', en: 'How many will you take?', ja: '何本取りますか？' },
+      'choices.groupAria': { ko: '가져갈 스틱 개수 선택', en: 'Choose how many sticks to take', ja: '取るスティックの数を選択' },
+      'choice.n1': { ko: '1개', en: '1', ja: '1本' },
+      'choice.n2': { ko: '2개', en: '2', ja: '2本' },
+      'choice.aria1': { ko: '스틱 1개 가져가기', en: 'Take 1 stick', ja: 'スティックを1本取る' },
+      'choice.aria2': { ko: '스틱 2개 가져가기', en: 'Take 2 sticks', ja: 'スティックを2本取る' },
+      'take.label': { ko: '{0}개 가져가기', en: 'Take {0}', ja: '{0}本取る' },
+      'controls.playHint': {
+        ko: '<code>← →</code> 개수 이동 · <code>Enter</code> 선택 · <code>F2</code> 촉각 다시 · <code>F3</code> 도움말',
+        en: '<code>← →</code> change amount · <code>Enter</code> select · <code>F2</code> resend tactile · <code>F3</code> help',
+        ja: '<code>← →</code> 数を変更 ・<code>Enter</code> 選択 ・<code>F2</code> タクタイル再送信 ・<code>F3</code> ヘルプ'
+      },
+      'result.badgeWin': { ko: '마지막 빛 획득', en: 'Last Light Obtained', ja: '最後の光を獲得' },
+      'result.badgeLose': { ko: '탐험가 닷의 발견', en: "Explorer Dot's Discovery", ja: '探検家ドットの発見' },
+      'result.titleWin': { ko: '마지막 빛을 찾았어요!', en: 'You found the last light!', ja: '最後の光を見つけました！' },
+      'result.titleLose': { ko: '닷이 먼저 찾았어요!', en: 'Dot found it first!', ja: 'ドットが先に見つけました！' },
+      'result.textWin': { ko: '당신이 마지막 닷 스틱을 가져왔어요. 특별한 빛이 숲 전체에 퍼지기 시작했어요.', en: 'You took the last Dot Stick. A special light is beginning to spread across the forest.', ja: 'あなたが最後のドットスティックを手にしました。特別な光が森全体に広がり始めました。' },
+      'result.textLose': { ko: '탐험가 닷이 마지막 빛을 먼저 발견했어요. 하지만 이번 탐험에서 빛의 규칙을 알아냈습니다.', en: 'Explorer Dot found the last light first. But on this expedition you learned the rule of the light.', ja: '探検家ドットが先に最後の光を見つけました。しかし今回の探検で光の法則がわかりました。' },
+      'result.secretTitle': { ko: '빛의 비밀', en: 'The Secret of the Light', ja: '光の秘密' },
+      'result.hintWin': { ko: '이번에 사용한 전략을 기억해 보세요. 상대에게 3·6·9개의 스틱을 남기면 유리해요.', en: 'Remember the strategy you used — leaving 3, 6, or 9 sticks for your opponent works in your favor.', ja: '今回使った戦略を覚えておきましょう。相手に3・6・9本を残すと有利です。' },
+      'result.hintLose': { ko: '3의 배수가 열쇠예요. 상대에게 3·6·9개의 스틱을 남겨 보세요.', en: 'Multiples of 3 are the key. Try leaving 3, 6, or 9 sticks for your opponent.', ja: '3の倍数がカギです。相手に3・6・9本を残してみましょう。' },
+      'result.tactileHeaderTitle': { ko: '손끝으로 확인하기', en: 'Feel It With Your Fingertips', ja: '指先で確認する' },
+      'result.tactileHeaderSub': { ko: '닷패드 촉각 결과', en: 'Dot Pad tactile result', ja: 'ドットパッド タクタイル結果' },
+      'result.tactileDescDefault': { ko: '다음 도전을 알려 주는 촉각 문양을 손끝으로 확인해 보세요.', en: 'Feel the tactile pattern that hints at your next challenge.', ja: '次の挑戦を知らせるタクタイル図形を指先で確認してみましょう。' },
+      'result.tactileDescWin': { ko: '승리를 나타내는 트로피 촉각 그래픽을 손끝으로 확인해 보세요.', en: 'Feel the trophy tactile graphic that represents your victory.', ja: '勝利を表すトロフィーのタクタイル図形を指先で確認してみましょう。' },
+      'result.tactileDescLose': { ko: '실패를 나타내는 금이 간 방패 촉각 그래픽을 손끝으로 확인해 보세요.', en: 'Feel the cracked shield tactile graphic that represents defeat.', ja: '敗北を表すヒビ割れた盾のタクタイル図形を指先で確認してみましょう。' },
+      'result.tactileDescRetry': { ko: '재도전을 안내하는 촉각 그래픽을 손끝으로 확인해 보세요.', en: 'Feel the tactile graphic that invites you to try again.', ja: '再挑戦を案内するタクタイル図形を指先で確認してみましょう。' },
+      'result.pinsAriaDefault': { ko: '게임 결과를 나타내는 촉각 문양', en: 'Tactile pattern representing the game result', ja: 'ゲーム結果を表すタクタイル図形' },
+      'result.pinsAriaWin': { ko: '승리를 나타내는 트로피 촉각 그래픽', en: 'Trophy tactile graphic representing victory', ja: '勝利を表すトロフィーのタクタイル図形' },
+      'result.pinsAriaLose': { ko: '실패를 나타내는 금이 간 방패 촉각 그래픽', en: 'Cracked shield tactile graphic representing defeat', ja: '敗北を表すヒビ割れた盾のタクタイル図形' },
+      'result.pinsAriaRetry': { ko: '재도전을 안내하는 촉각 그래픽', en: 'Tactile graphic inviting you to try again', ja: '再挑戦を案内するタクタイル図形' },
+      'result.tactileReplayBtn': { ko: '닷패드로 다시 출력 <span class="result-tactile__replay-hint" aria-hidden="true">F2</span>', en: 'Resend to Dot Pad <span class="result-tactile__replay-hint" aria-hidden="true">F2</span>', ja: 'ドットパッドに再送信 <span class="result-tactile__replay-hint" aria-hidden="true">F2</span>' },
+      'result.againWin': { ko: '한 번 더 빛 찾기', en: 'Find the Light Again', ja: 'もう一度光を探す' },
+      'result.againLose': { ko: '다시 도전하기', en: 'Try Again', ja: 'もう一度挑戦' },
+      'result.againHint': { ko: 'Enter · 닷패드 기능키 3', en: 'Enter · Dot Pad Function Key 3', ja: 'Enter ・ドットパッド ファンクションキー3' },
+      'result.changeDiffLabel': { ko: '난이도 바꾸기', en: 'Change Difficulty', ja: '難易度を変更' },
+      'result.changeDiffHint': { ko: '새로운 탐험 준비', en: 'Prepare a new expedition', ja: '新しい探検の準備' },
+      'result.replayResultBtn': { ko: '결과 다시 듣기', en: 'Replay Result', ja: '結果をもう一度聞く' },
+      'result.controlsAria': { ko: '결과 화면 조작 안내', en: 'Result screen controls', ja: '結果画面の操作案内' },
+      'result.footerKeyboard': { ko: '<strong>키보드</strong> <kbd>←</kbd><kbd>→</kbd> 메뉴 이동 · <kbd>Enter</kbd> 선택 · <kbd>F1</kbd> 다시 듣기 · <kbd>F2</kbd> 촉각 다시', en: '<strong>Keyboard</strong> <kbd>←</kbd><kbd>→</kbd> move menu · <kbd>Enter</kbd> select · <kbd>F1</kbd> replay · <kbd>F2</kbd> resend tactile', ja: '<strong>キーボード</strong> <kbd>←</kbd><kbd>→</kbd> メニュー移動 ・<kbd>Enter</kbd> 選択 ・<kbd>F1</kbd> もう一度聞く ・<kbd>F2</kbd> タクタイル再送信' },
+      'result.footerDotpad': { ko: '<strong>닷패드</strong> 패닝키 이동 · 기능키 3 선택', en: '<strong>Dot Pad</strong> Panning keys move · Function key 3 selects', ja: '<strong>ドットパッド</strong> パンニングキーで移動 ・ファンクションキー3で選択' },
+      'footer.tagline': { ko: '닷 스틱 · 마지막 빛을 가져라 — 시각장애인을 위한 촉각 놀이', en: 'Dot Stick · Take the Last Light — a tactile game for the visually impaired', ja: 'ドットスティック・最後の光を取れ — 視覚障害者のためのタクタイルゲーム' },
+      'voice.groupAria': { ko: '게임 음성 설정', en: 'Game voice settings', ja: 'ゲーム音声設定' },
+      'voice.stop': { ko: '내레이션 멈추기', en: 'Stop Narration', ja: 'ナレーションを止める' },
+      'voice.toggleOff': { ko: '안내 음성 끄기', en: 'Turn Off Voice Guide', ja: '音声案内をオフ' },
+      'voice.toggleOn': { ko: '안내 음성 켜기', en: 'Turn On Voice Guide', ja: '音声案内をオン' },
+      'voice.rateLabel': { ko: '읽기 속도: {0}', en: 'Speed: {0}', ja: '読み上げ速度: {0}' },
+      'voice.rateSlow': { ko: '느리게', en: 'Slow', ja: '遅い' },
+      'voice.rateNormal': { ko: '보통', en: 'Normal', ja: '普通' },
+      'voice.rateFast': { ko: '빠르게', en: 'Fast', ja: '速い' },
+      'help.title': { ko: '게임 방법', en: 'How to Play', ja: '遊び方' },
+      'help.closeAria': { ko: '게임 방법 닫기', en: 'Close How to Play', ja: '遊び方を閉じる' },
+      'help.goalTitle': { ko: '목표', en: 'Goal', ja: '目標' },
+      'help.goalText': {
+        ko: '빛나는 닷 스틱 10개에서 당신과 탐험가 닷(컴퓨터)이 번갈아 1개 또는 2개를 가져갑니다. <b>마지막 스틱을 가져가는 사람이 이깁니다.</b>',
+        en: 'You and Explorer Dot (the computer) take turns removing 1 or 2 sticks from 10 glowing Dot Sticks. <b>Whoever takes the last stick wins.</b>',
+        ja: '光る10本のドットスティックから、あなたと探検家ドット（コンピューター）が交代で1本または2本取ります。<b>最後のスティックを取った人が勝ちです。</b>'
+      },
+      'help.diffTitle': { ko: '난이도와 닷패드 연결', en: 'Difficulty & Dot Pad Connection', ja: '難易度とドットパッド接続' },
+      'help.diffText': {
+        ko: '<b>연습</b>은 탐험가 닷이 무작위로 움직여 규칙 익히기에 좋고, <b>대결</b>은 이길 때도 실수할 때도 있는 균형 잡힌 상대, <b>고수</b>는 항상 필승 수만 두는 최적 플레이어예요.<br />상단의 <b>연결</b> 버튼은 실제 닷패드(점자 디스플레이) 기기와 블루투스로 연결해, 화면의 촉각 그래픽을 손끝으로도 확인할 수 있게 해줘요. 기기가 없어도 화면만으로 게임을 즐길 수 있습니다.',
+        en: '<b>Practice</b> has Explorer Dot move randomly, great for learning the rules. <b>Match</b> is a balanced opponent that sometimes wins and sometimes slips up. <b>Expert</b> always plays the optimal winning move.<br />The <b>Connect</b> button at the top pairs a real Dot Pad (braille display) device over Bluetooth so you can feel the tactile graphics with your fingertips. You can fully enjoy the game on-screen even without a device.',
+        ja: '<b>練習</b>は探検家ドットがランダムに動くのでルールを覚えるのに向いています。<b>対戦</b>は勝つこともあれば失敗もするバランスの取れた相手、<b>達人</b>は常に最善手を打つ最適プレイヤーです。<br />上部の<b>接続</b>ボタンは実際のドットパッド（点字ディスプレイ）機器とBluetoothで接続し、画面のタクタイル図形を指先でも確認できるようにします。機器がなくても画面だけでゲームを楽しめます。'
+      },
+      'help.ctrlTitle': { ko: '조작 방법', en: 'Controls', ja: '操作方法' },
+      'help.thAction': { ko: '동작', en: 'Action', ja: '動作' },
+      'help.thKeyboard': { ko: '키보드', en: 'Keyboard', ja: 'キーボード' },
+      'help.thDotpad': { ko: '닷패드', en: 'Dot Pad', ja: 'ドットパッド' },
+      'help.row1': { ko: '개수 선택 (1↔2)', en: 'Choose amount (1↔2)', ja: '数を選択 (1↔2)' },
+      'help.row2': { ko: '가져가기 · 선택', en: 'Take · Select', ja: '取る・選択' },
+      'help.row3': { ko: '상태 다시 듣기', en: 'Replay status', ja: '状態をもう一度聞く' },
+      'help.row4': { ko: '촉각 다시 출력', en: 'Resend tactile', ja: 'タクタイル再送信' },
+      'help.row5': { ko: '게임 방법 열기', en: 'Open How to Play', ja: '遊び方を開く' },
+      'help.row6': { ko: '새 게임', en: 'New game', ja: '新しいゲーム' },
+      'help.row7': { ko: '닫기 · 이전', en: 'Close · Back', ja: '閉じる・戻る' },
+      'help.dpLeftRight': { ko: '패닝키 좌·우', en: 'Panning keys left/right', ja: 'パンニングキー左右' },
+      'help.dpFn3': { ko: '기능키 3', en: 'Function key 3', ja: 'ファンクションキー3' },
+      'help.dpFn4': { ko: '기능키 4', en: 'Function key 4', ja: 'ファンクションキー4' },
+      'help.dpNone': { ko: '—', en: '—', ja: '—' },
+      'help.tipTitle': { ko: '전략과 접근성', en: 'Strategy & Accessibility', ja: '戦略とアクセシビリティ' },
+      'help.tipText': {
+        ko: '상대에게 3의 배수(3·6·9개)를 남기면 유리해요. 왼쪽 아래 <b>접근성 설정</b>에서 음성·속도·고대비를 바꿀 수 있어요. 이 창은 화살표나 탭으로 이동하고 엔터로 실행합니다.',
+        en: 'Leaving your opponent a multiple of 3 (3, 6, or 9) works in your favor. Use <b>Accessibility Settings</b> at the bottom left to change voice, speed, and contrast. Navigate this dialog with arrow keys or Tab, and activate with Enter.',
+        ja: '相手に3の倍数（3・6・9本）を残すと有利です。左下の<b>アクセシビリティ設定</b>で音声・速度・コントラストを変更できます。このダイアログは矢印キーやTabで移動し、Enterで実行します。'
+      },
+      'help.speakBtn': { ko: '음성으로 듣기', en: 'Listen', ja: '音声で聞く' },
+      'help.doneBtn': { ko: '닫고 계속 (Esc)', en: 'Close & Continue (Esc)', ja: '閉じて続ける (Esc)' },
+      'speak.voiceStopped': { ko: '게임 음성을 정지했습니다.', en: 'Game voice stopped.', ja: 'ゲーム音声を停止しました。' },
+      'speak.voiceOn': { ko: '안내 음성을 켰어요.', en: 'Voice guide turned on.', ja: '音声案内をオンにしました。' },
+      'speak.voiceOffLive': { ko: '게임 음성을 껐습니다. 이제 안내는 스크린리더 라이브 영역으로 제공합니다.', en: 'Game voice turned off. Guidance will now be provided through the screen reader live region.', ja: 'ゲーム音声をオフにしました。今後の案内はスクリーンリーダーのライブ領域で提供されます。' },
+      'speak.rateChanged': { ko: '음성 속도 {0}.', en: 'Voice speed {0}.', ja: '音声速度 {0}。' },
+      'speak.rateChangedLive': { ko: '게임 음성 속도 {0}', en: 'Game voice speed {0}', ja: 'ゲーム音声速度 {0}' },
+      'speak.voiceDetailBrief': { ko: '간단히 안내합니다. 핵심 상태만 알려요.', en: 'Guidance set to brief. Only key status will be announced.', ja: '簡単に案内します。主要な状態のみお知らせします。' },
+      'speak.voiceDetailFull': { ko: '자세히 안내합니다. 조작 방법까지 알려요.', en: 'Guidance set to detailed. Controls will also be announced.', ja: '詳しく案内します。操作方法までお知らせします。' },
+      'dp.connectedFull': { ko: '닷패드가 연결되었어요.', en: 'Dot Pad connected.', ja: 'ドットパッドが接続されました。' },
+      'dp.connectedLive': { ko: '닷패드 연결 성공', en: 'Dot Pad connected successfully', ja: 'ドットパッド接続成功' },
+      'dp.connectFailedFull': { ko: '닷패드 연결에 실패했어요. 기기를 켠 뒤 다시 시도해 주세요.', en: 'Failed to connect the Dot Pad. Turn on the device and try again.', ja: 'ドットパッドの接続に失敗しました。機器の電源を入れて再度お試しください。' },
+      'dp.connectFailedLive': { ko: '닷패드 연결 실패', en: 'Dot Pad connection failed', ja: 'ドットパッド接続失敗' },
+      'dp.disconnectedFull': { ko: '닷패드 연결이 해제되었어요.', en: 'Dot Pad has been disconnected.', ja: 'ドットパッドの接続が切断されました。' },
+      'dp.disconnectedLive': { ko: '닷패드 연결 해제', en: 'Dot Pad disconnected', ja: 'ドットパッド接続解除' },
+      'dp.tactileSendFailed': { ko: '촉각 정보를 닷패드로 보내지 못했어요. 에프투를 눌러 다시 시도해 주세요.', en: 'Could not send tactile data to the Dot Pad. Press F2 to try again.', ja: 'タクタイル情報をドットパッドに送信できませんでした。F2を押して再度お試しください。' },
+      'dp.tactileSendFailedLive': { ko: '닷패드 촉각 전송 실패', en: 'Dot Pad tactile transmission failed', ja: 'ドットパッド タクタイル送信失敗' },
+      'dp.notSupported': { ko: '이 환경에서는 닷패드 블루투스 연결을 쓸 수 없어요. 크롬 브라우저와 https 주소가 필요해요. 그래도 키보드와 음성으로 게임을 즐길 수 있어요.', en: 'Dot Pad Bluetooth connection is not available in this environment. Chrome and an https address are required. You can still enjoy the game with keyboard and voice.', ja: 'この環境ではドットパッドのBluetooth接続を使用できません。Chromeブラウザとhttpsアドレスが必要です。それでもキーボードと音声でゲームを楽しめます。' },
+      'dp.alreadyConnected': { ko: '이미 연결되어 있어요.', en: 'Already connected.', ja: '既に接続されています。' },
+      'dp.scanning': { ko: '닷패드를 찾고 있어요. 브라우저의 기기 목록에서 닷패드를 선택하세요.', en: 'Searching for the Dot Pad. Select it from the browser device list.', ja: 'ドットパッドを検索中です。ブラウザの機器リストからドットパッドを選択してください。' },
+      'dp.scanningLive': { ko: '닷패드 연결 중', en: 'Connecting Dot Pad', ja: 'ドットパッド接続中' },
+      'dp.cancelled': { ko: '닷패드 연결을 취소했어요.', en: 'Dot Pad connection cancelled.', ja: 'ドットパッドの接続をキャンセルしました。' },
+      'dp.cancelledLive': { ko: '닷패드 연결 취소', en: 'Dot Pad connection cancelled', ja: 'ドットパッド接続キャンセル' },
+      'dp.connectFailedRetryFull': { ko: '닷패드 연결에 실패했어요. 기기를 확인하고 다시 시도해 주세요.', en: 'Failed to connect the Dot Pad. Check the device and try again.', ja: 'ドットパッドの接続に失敗しました。機器を確認して再度お試しください。' },
+      'dp.connectIncomplete': { ko: '닷패드 연결을 완료하지 못했어요. 다시 시도해 주세요.', en: 'Could not complete the Dot Pad connection. Please try again.', ja: 'ドットパッドの接続を完了できませんでした。再度お試しください。' },
+      'dp.connectIncompleteLive': { ko: '닷패드 연결 실패 또는 취소', en: 'Dot Pad connection failed or cancelled', ja: 'ドットパッド接続失敗またはキャンセル' },
+      'dp.tactileResent': { ko: '닷패드에 촉각을 다시 보냈어요.', en: 'Resent tactile data to the Dot Pad.', ja: 'ドットパッドにタクタイルを再送信しました。' },
+      'play.sticksRemainingTemplate': { ko: '지금 남은 스틱은 {0}개예요.', en: '{0} sticks remain right now.', ja: '現在残っているスティックは{0}本です。' },
+      'game.startSpeak': { ko: '게임을 시작해요. 당신 차례입니다. 스틱 {0}개가 남았습니다. 1개가 선택되어 있습니다.', en: 'Starting the game. It’s your turn. {0} sticks remain. 1 is currently selected.', ja: 'ゲームを開始します。あなたの番です。スティックは{0}本残っています。1本が選択されています。' },
+      'game.startHint': { ko: ' 화살표 또는 숫자 1, 2로 개수를 고르고, 엔터를 눌러 가져가세요.', en: ' Use arrow keys or the number 1 or 2 to choose an amount, then press Enter to take.', ja: ' 矢印キーまたは数字の1、2で数を選び、Enterを押して取ってください。' },
+      'game.startLive': { ko: '당신 차례입니다. 스틱 {0}개가 남았습니다. 1개가 선택되어 있습니다.', en: 'Your turn. {0} sticks remain. 1 is currently selected.', ja: 'あなたの番です。スティックは{0}本残っています。1本が選択されています。' },
+      'choice.selectSpeak': { ko: '{0}개 선택. 가져가면 {1}개가 남아요.', en: '{0} selected. Taking it leaves {1}.', ja: '{0}本選択。取ると{1}本残ります。' },
+      'choice.selectLive': { ko: '{0}개 선택', en: '{0} selected', ja: '{0}本選択' },
+      'you.tookStatus': { ko: '당신이 {0}개를 가져갔어요. {1}개 남았어요.', en: 'You took {0}. {1} remain.', ja: 'あなたが{0}本取りました。{1}本残っています。' },
+      'you.tookLive': { ko: '당신이 {0}개 가져감. {1}개 남음.', en: 'You took {0}. {1} left.', ja: 'あなたが{0}本取得。残り{1}本。' },
+      'dot.tookStatusLast': { ko: '탐험가 닷이 {0}개를 가져갔어요.', en: 'Explorer Dot took {0}.', ja: '探検家ドットが{0}本取りました。' },
+      'dot.tookSpeakLast': { ko: '탐험가 닷이 마지막 {0}개를 가져갔어요.', en: 'Explorer Dot took the last {0}.', ja: '探検家ドットが最後の{0}本を取りました。' },
+      'dot.tookLiveLast': { ko: '탐험가 닷이 마지막 스틱을 가져감.', en: 'Explorer Dot took the last stick.', ja: '探検家ドットが最後のスティックを取得。' },
+      'dot.tookStatusContinue': { ko: '탐험가 닷이 {0}개를 가져갔어요. {1}개 남았어요. 당신 차례예요.', en: 'Explorer Dot took {0}. {1} remain. Your turn.', ja: '探検家ドットが{0}本取りました。{1}本残っています。あなたの番です。' },
+      'dot.tookSpeakContinue': { ko: '탐험가 닷이 {0}개를 가져갔어요. {1}개 남았어요. 이제 당신 차례예요.', en: 'Explorer Dot took {0}. {1} remain. Now it’s your turn.', ja: '探検家ドットが{0}本取りました。{1}本残っています。あなたの番です。' },
+      'dot.tookLiveContinue': { ko: '닷이 {0}개 가져감. {1}개 남음. 당신 차례.', en: 'Dot took {0}. {1} left. Your turn.', ja: 'ドットが{0}本取得。残り{1}本。あなたの番。' },
+      'hint.chooseAmount': { ko: ' 1개 또는 2개를 고르세요.', en: ' Choose 1 or 2.', ja: ' 1本または2本を選んでください。' },
+      'result.retryTactileLive': { ko: '닷패드에 재도전 촉각 안내가 표시되었습니다.', en: 'A try-again tactile hint has been shown on the Dot Pad.', ja: 'ドットパッドに再挑戦のタクタイル案内が表示されました。' },
+      'result.winSpeak': { ko: '마지막 빛을 찾았어요! 당신이 마지막 닷 스틱을 가져왔습니다. 닷패드에 트로피가 표시됩니다. 숲에 특별한 빛이 퍼졌어요. 다시 도전하려면 엔터 또는 닷패드 기능키 3을 누르세요.', en: 'You found the last light! You took the last Dot Stick. A trophy is shown on the Dot Pad. A special light has spread across the forest. Press Enter or Dot Pad function key 3 to try again.', ja: '最後の光を見つけました！あなたが最後のドットスティックを取りました。ドットパッドにトロフィーが表示されます。森に特別な光が広がりました。再挑戦するにはEnterまたはドットパッドのファンクションキー3を押してください。' },
+      'result.winSpeakLive': { ko: '승리. 닷패드에 트로피 촉각 그래픽이 표시됩니다.', en: 'Victory. A trophy tactile graphic is shown on the Dot Pad.', ja: '勝利。ドットパッドにトロフィーのタクタイル図形が表示されます。' },
+      'result.loseSpeak': { ko: '탐험가 닷이 마지막 빛을 먼저 찾았어요. 닷패드에 금이 간 방패가 표시됩니다. 하지만 빛의 규칙을 발견했습니다. 상대에게 3, 6, 9개의 스틱을 남겨 보세요. 다시 도전하려면 엔터 또는 닷패드 기능키 3을 누르세요.', en: 'Explorer Dot found the last light first. A cracked shield is shown on the Dot Pad. But you discovered the rule of the light. Try leaving 3, 6, or 9 sticks for your opponent. Press Enter or Dot Pad function key 3 to try again.', ja: '探検家ドットが先に最後の光を見つけました。ドットパッドにヒビ割れた盾が表示されます。しかし光の法則を発見しました。相手に3、6、9本を残してみましょう。再挑戦するにはEnterまたはドットパッドのファンクションキー3を押してください。' },
+      'result.loseSpeakLive': { ko: '패배. 닷패드에 금이 간 방패 촉각 그래픽이 표시됩니다.', en: 'Defeat. A cracked shield tactile graphic is shown on the Dot Pad.', ja: '敗北。ドットパッドにヒビ割れた盾のタクタイル図形が表示されます。' },
+      'result.replayRetrySpeak': { ko: '재도전 촉각 안내를 다시 보냈어요.', en: 'Resent the try-again tactile hint.', ja: '再挑戦のタクタイル案内を再送信しました。' },
+      'result.replayDefaultSpeak': { ko: '결과 촉각 그래픽을 다시 보냈어요.', en: 'Resent the result tactile graphic.', ja: '結果のタクタイル図形を再送信しました。' },
+      'play.tactileReplaySpeak': { ko: '현재 스틱 촉각 정보를 닷패드로 다시 보냈어요.', en: 'Resent the current stick tactile data to the Dot Pad.', ja: '現在のスティックのタクタイル情報をドットパッドに再送信しました。' },
+      'play.tactileReplayNotConnected': { ko: '닷패드가 연결되면 현재 스틱 촉각 정보를 보낼 수 있어요.', en: 'Once the Dot Pad is connected, current stick tactile data can be sent.', ja: 'ドットパッドが接続されると、現在のスティックのタクタイル情報を送信できます。' },
+      'result.menu.retry': { ko: '다시 도전', en: 'Try Again', ja: '再挑戦' },
+      'result.menu.changeDiff': { ko: '난이도 바꾸기', en: 'Change Difficulty', ja: '難易度を変更' },
+      'result.menu.replay': { ko: '결과 다시 듣기', en: 'Replay Result', ja: '結果をもう一度聞く' },
+      'result.menu.tactile': { ko: '촉각 다시 출력', en: 'Resend Tactile', ja: 'タクタイル再送信' },
+      'result.menuSelectSpeak': { ko: '{0} 선택', en: '{0} selected', ja: '{0}を選択' },
+      'diff.announceSpeak': { ko: '난이도 {0}.', en: 'Difficulty: {0}.', ja: '難易度 {0}。' },
+      'diff.announceLive': { ko: '난이도 {0}', en: 'Difficulty: {0}', ja: '難易度 {0}' },
+      'help.textPart1': { ko: '닷 스틱 놀이. 빛나는 스틱 {0}개에서 시작해요. 당신과 탐험가 닷이 번갈아, 한 번에 1개 또는 2개를 가져가요. 마지막 스틱을 가져가는 사람이 이겨요. ', en: 'Dot Stick game. Starting with {0} glowing sticks. You and Explorer Dot take turns removing 1 or 2 at a time. Whoever takes the last stick wins. ', ja: 'ドットスティックゲーム。光るスティック{0}本から始まります。あなたと探検家ドットが交代で1本または2本取ります。最後のスティックを取った人が勝ちです。' },
+      'help.textPart2': { ko: '조작 방법. 왼쪽 오른쪽 화살표로 가져갈 개수를 정하고, 엔터로 가져가요. 에프원은 지금 상태 다시 듣기, 에프투는 닷패드에 촉각을 다시 보내기, 에프쓰리는 도움말, 에프포는 새 게임이에요. ', en: 'Controls. Use the left/right arrow keys to choose an amount, then Enter to take. F1 replays the current status, F2 resends tactile data to the Dot Pad, F3 opens help, and F4 starts a new game. ', ja: '操作方法。左右の矢印キーで取る数を決め、Enterで取ります。F1は現在の状態をもう一度聞く、F2はドットパッドにタクタイルを再送信、F3はヘルプ、F4は新しいゲームです。' },
+      'help.textPart3': { ko: '닷패드에서는 패닝키 좌우로 개수를 정하고 기능키 3으로 가져가요.', en: 'On the Dot Pad, use the left/right panning keys to choose an amount and function key 3 to take.', ja: 'ドットパッドではパンニングキー左右で数を決め、ファンクションキー3で取ります。' },
+      'help.closeHint': { ko: ' 이 안내는 이스케이프 키 또는 닫기 버튼으로 닫습니다.', en: ' Close this guide with the Escape key or the close button.', ja: ' この案内はEscapeキーまたは閉じるボタンで閉じます。' },
+      'intro.speak': { ko: '닷 스틱 게임. 깊은 숲 속, 빛나는 닷 스틱 {0}개가 놓여 있어요. 당신과 탐험가 닷이 번갈아, 한 번에 1개 또는 2개를 가져가요. 마지막 스틱을 가져가는 사람이 이겨요. 화살표로 난이도를 고르고 엔터로 시작하세요.', en: 'Dot Stick game. Deep in the forest, {0} glowing Dot Sticks are laid out. You and Explorer Dot take turns removing 1 or 2 at a time. Whoever takes the last stick wins. Choose a difficulty with the arrow keys and press Enter to start.', ja: 'ドットスティックゲーム。深い森の中に、光るドットスティックが{0}本置かれています。あなたと探検家ドットが交代で1本または2本取ります。最後のスティックを取った人が勝ちです。矢印キーで難易度を選び、Enterで開始してください。' },
+      'intro.speakLive': { ko: '닷 스틱 게임 시작 화면. 난이도를 고르고 게임 시작 버튼을 누르세요.', en: 'Dot Stick title screen. Choose a difficulty and press the Start Game button.', ja: 'ドットスティック開始画面。難易度を選んでゲーム開始ボタンを押してください。' },
+      'accessibility.openedLive': { ko: '접근성 설정을 열었습니다.', en: 'Accessibility settings opened.', ja: 'アクセシビリティ設定を開きました。' },
+      'hc.onSpeak': { ko: '고대비 모드를 켰어요.', en: 'High contrast mode turned on.', ja: '高コントラストモードをオンにしました。' },
+      'hc.onLive': { ko: '고대비 모드 켜짐', en: 'High contrast mode on', ja: '高コントラストモードON' },
+      'hc.offSpeak': { ko: '고대비 모드를 껐어요.', en: 'High contrast mode turned off.', ja: '高コントラストモードをオフにしました。' },
+      'hc.offLive': { ko: '고대비 모드 꺼짐', en: 'High contrast mode off', ja: '高コントラストモードOFF' },
+      'help.closedLive': { ko: '게임 방법 안내를 닫았습니다.', en: 'How to Play guide closed.', ja: '遊び方案内を閉じました。' },
+      'changeDiff.speak': { ko: '난이도 선택 화면입니다. 화살표 또는 닷패드 패닝키로 난이도를 선택하세요.', en: 'Difficulty selection screen. Choose a difficulty with the arrow keys or Dot Pad panning keys.', ja: '難易度選択画面です。矢印キーまたはドットパッドのパンニングキーで難易度を選んでください。' },
+      'changeDiff.speakLive': { ko: '난이도 선택 화면', en: 'Difficulty selection screen', ja: '難易度選択画面' },
+      'preview.collapsedSpeak': { ko: '닷패드 미리보기를 접었어요.', en: 'Dot Pad preview collapsed.', ja: 'ドットパッドプレビューを閉じました。' },
+      'preview.expandedSpeak': { ko: '닷패드 미리보기를 펼쳤어요.', en: 'Dot Pad preview expanded.', ja: 'ドットパッドプレビューを開きました。' }
+    };
+
+    function t(key) {
+      var e = I18N[key];
+      if (!e) return key;
+      return e[LANG] || e.ko || key;
+    }
+    function tf(key) {
+      var s = t(key);
+      for (var i = 1; i < arguments.length; i++) {
+        s = s.split('{' + (i - 1) + '}').join(String(arguments[i]));
+      }
+      return s;
+    }
+    function applyI18n() {
+      document.documentElement.setAttribute('lang', LANG);
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+        el.innerHTML = t(el.getAttribute('data-i18n-html'));
+      });
+      document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+        el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+      });
+      document.querySelectorAll('.lang-seg .lang-btn').forEach(function (btn) {
+        var on = btn.getAttribute('data-lang') === LANG;
+        btn.classList.toggle('on', on);
+        btn.setAttribute('aria-pressed', String(on));
+      });
+      try {
+        document.title = (LANG === 'en') ? 'Dot Stick — Take the Last Light'
+          : (LANG === 'ja') ? 'ドットスティック — 最後の光を取れ'
+          : '닷 스틱 — 마지막 빛을 가져라';
+      } catch (e) {}
+    }
+    window.setLang = function (lang) {
+      if (lang !== 'ko' && lang !== 'en' && lang !== 'ja') return;
+      LANG = lang;
+      try { localStorage.setItem('dotstick.lang', LANG); } catch (e) {}
+      try {
+        if (window.TW_TTS && typeof window.TW_TTS.setLang === 'function' && (LANG === 'ko' || LANG === 'en')) {
+          window.TW_TTS.setLang(LANG);
+        }
+      } catch (e) {}
+      applyI18n();
+      try { retranslateDynamic(); } catch (e) {}
+    };
 
     function post(msg) {
       try { window.parent.postMessage(Object.assign({ source: 'dotarcade' }, msg), '*'); } catch (e) {}
@@ -2030,7 +2336,7 @@
     var gameVoiceEnabled = true;
     var voiceRateIndex = 1;
     var VOICE_RATES = [0.82, 1.0, 1.18];
-    var VOICE_RATE_NAMES = ['느리게', '보통', '빠르게'];
+    var VOICE_RATE_KEYS = ['voice.rateSlow', 'voice.rateNormal', 'voice.rateFast'];
     var voiceDetail = 'full'; // 'full'(자세히) | 'brief'(간단히) — 반복 안내의 조작 힌트 꼬리말을 제어
     function hint(text) { return voiceDetail === 'full' ? text : ''; }
     var speechQueue = Promise.resolve();
@@ -2060,7 +2366,7 @@
         }
       } catch (e) {}
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      if (announce) announceLive('게임 음성을 정지했습니다.');
+      if (announce) announceLive(t('speak.voiceStopped'));
     }
 
     function playSpeech(text, generation) {
@@ -2077,8 +2383,9 @@
         }
         activeSpeechFinish = finish;
 
+        // TW_TTS(공용 음성)는 ko/en만 지원한다 — 일본어는 항상 브라우저 음성으로 직행.
         var tts = window.TW_TTS;
-        if (tts && typeof tts.speak === 'function') {
+        if (LANG !== 'ja' && tts && typeof tts.speak === 'function') {
           try {
             var result = tts.speak(text, { lang: LANG, rate: VOICE_RATES[voiceRateIndex] });
             if (result && typeof result.then === 'function') result.then(finish, finish);
@@ -2088,7 +2395,7 @@
         }
         if ('speechSynthesis' in window) {
           var u = new SpeechSynthesisUtterance(text);
-          u.lang = LANG === 'en' ? 'en-US' : 'ko-KR';
+          u.lang = TTS_LANG_TAG[LANG] || 'ko-KR';
           u.rate = VOICE_RATES[voiceRateIndex];
           u.onend = finish; u.onerror = finish;
           window.speechSynthesis.speak(u);
@@ -2120,20 +2427,20 @@
       gameVoiceEnabled = !gameVoiceEnabled;
       var button = document.getElementById('voiceToggleBtn');
       button.setAttribute('aria-pressed', String(!gameVoiceEnabled));
-      button.textContent = gameVoiceEnabled ? '안내 음성 끄기' : '안내 음성 켜기';
-      if (gameVoiceEnabled) speak('안내 음성을 켰어요.', { interrupt: true });
+      button.textContent = gameVoiceEnabled ? t('voice.toggleOff') : t('voice.toggleOn');
+      if (gameVoiceEnabled) speak(t('speak.voiceOn'), { interrupt: true });
       else {
         stopSpeech(false);
-        announceLive('게임 음성을 껐습니다. 이제 안내는 스크린리더 라이브 영역으로 제공합니다.');
+        announceLive(t('speak.voiceOffLive'));
       }
     }
 
     function cycleVoiceRate() {
       voiceRateIndex = (voiceRateIndex + 1) % VOICE_RATES.length;
-      document.getElementById('voiceRateBtn').textContent = '읽기 속도: ' + VOICE_RATE_NAMES[voiceRateIndex];
+      document.getElementById('voiceRateBtn').textContent = tf('voice.rateLabel', t(VOICE_RATE_KEYS[voiceRateIndex]));
       stopSpeech(false);
-      if (gameVoiceEnabled) speak('음성 속도 ' + VOICE_RATE_NAMES[voiceRateIndex] + '.', { interrupt: true });
-      else announceLive('게임 음성 속도 ' + VOICE_RATE_NAMES[voiceRateIndex]);
+      if (gameVoiceEnabled) speak(tf('speak.rateChanged', t(VOICE_RATE_KEYS[voiceRateIndex])), { interrupt: true });
+      else announceLive(tf('speak.rateChangedLive', t(VOICE_RATE_KEYS[voiceRateIndex])));
     }
 
     // ── 음성 안내 상세도 (자세히 / 간단히) ────────────────────────────────
@@ -2143,13 +2450,13 @@
       var btn = document.getElementById('voiceDetailBtn');
       if (btn) {
         btn.setAttribute('aria-pressed', String(voiceDetail === 'brief'));
-        btn.textContent = voiceDetail === 'brief' ? '안내: 간단히' : '안내: 자세히';
+        btn.textContent = voiceDetail === 'brief' ? t('btn.voiceDetailBrief') : t('btn.voiceDetailFull');
       }
     }
     function toggleVoiceDetail() {
       applyVoiceDetail(voiceDetail === 'full' ? 'brief' : 'full');
       try { localStorage.setItem(VD_KEY, voiceDetail); } catch (e) {}
-      var msg = voiceDetail === 'brief' ? '간단히 안내합니다. 핵심 상태만 알려요.' : '자세히 안내합니다. 조작 방법까지 알려요.';
+      var msg = voiceDetail === 'brief' ? t('speak.voiceDetailBrief') : t('speak.voiceDetailFull');
       speak(msg, { interrupt: true, liveText: msg });
     }
     function initVoiceDetail() {
@@ -2360,17 +2667,17 @@
         function (dev, code) {
           if (code === DataCodes.Connected) {
             device = dev; connected = true; lastSentHex = ''; setDpStatus(true);
-            speak('닷패드가 연결되었어요.', { interrupt: true, liveText: '닷패드 연결 성공' });
+            speak(t('dp.connectedFull'), { interrupt: true, liveText: t('dp.connectedLive') });
             if (lastHex) pushHex(lastHex, true);
           } else if (code === DataCodes.ConnectedFail) {
             device = null; connected = false; setDpStatus(false);
-            speak('닷패드 연결에 실패했어요. 기기를 켠 뒤 다시 시도해 주세요.', { interrupt: true, liveText: '닷패드 연결 실패' });
+            speak(t('dp.connectFailedFull'), { interrupt: true, liveText: t('dp.connectFailedLive') });
           } else if (code === DataCodes.Disconnected) {
             device = null; connected = false; lastSentHex = ''; setDpStatus(false);
-            speak('닷패드 연결이 해제되었어요.', { interrupt: true, liveText: '닷패드 연결 해제' });
+            speak(t('dp.disconnectedFull'), { interrupt: true, liveText: t('dp.disconnectedLive') });
           } else if (code === DataCodes.CommandError || code === DataCodes.ResponseDisplayLineNonAck) {
             lastSentHex = '';
-            speak('촉각 정보를 닷패드로 보내지 못했어요. 에프투를 눌러 다시 시도해 주세요.', { interrupt: true, liveText: '닷패드 촉각 전송 실패' });
+            speak(t('dp.tactileSendFailed'), { interrupt: true, liveText: t('dp.tactileSendFailedLive') });
           }
         },
         function (dev, key) {
@@ -2379,47 +2686,50 @@
         }
       );
     }
-    function setDpStatus(on, label) {
-      var state = on ? 'connected' : (label && label.indexOf('연결 중') !== -1 ? 'connecting' : (label && label.indexOf('실패') !== -1 ? 'error' : 'disconnected'));
+    function setDpStatus(on, label, state) {
+      // 상태는 문자열 내용(label) 파싱이 아니라 명시적 state 인자로 결정한다 —
+      // label이 번역되면 부분 문자열 매칭이 언어별로 깨지기 때문(정확성 버그 수정).
+      state = state || (on ? 'connected' : 'disconnected');
+      var text = label || (on ? t('dp.connected') : t('dp.disconnected'));
       ['dpStatus', 'introDpStatus', 'playDpStatus'].forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
-        el.textContent = label || (on ? '연결됨' : '미연결');
+        el.textContent = text;
         el.className = 'dp-status' + (on ? ' on' : '');
         var status = el.closest && el.closest('.device-status');
         if (status) {
           status.className = 'device-status is-' + state;
-          status.setAttribute('aria-label', '닷패드 ' + el.textContent);
+          status.setAttribute('aria-label', tf('dp.ariaLabelTemplate', el.textContent));
         }
       });
     }
     async function connectDot() {
       if (!('bluetooth' in navigator) || !window.isSecureContext) {
-        speak('이 환경에서는 닷패드 블루투스 연결을 쓸 수 없어요. 크롬 브라우저와 https 주소가 필요해요. 그래도 키보드와 음성으로 게임을 즐길 수 있어요.', { interrupt: true });
+        speak(t('dp.notSupported'), { interrupt: true });
         return;
       }
-      if (connected) { speak('이미 연결되어 있어요.'); return; }
+      if (connected) { speak(t('dp.alreadyConnected')); return; }
       try {
-        setDpStatus(false, '닷패드 연결 중');
-        speak('닷패드를 찾고 있어요. 브라우저의 기기 목록에서 닷패드를 선택하세요.', { interrupt: true, liveText: '닷패드 연결 중' });
+        setDpStatus(false, t('dp.connecting'), 'connecting');
+        speak(t('dp.scanning'), { interrupt: true, liveText: t('dp.scanningLive') });
         var scanner = new DotPadScanner();
         var ble = await scanner.startBleScan();
-        if (!ble) { setDpStatus(false); speak('닷패드 연결을 취소했어요.', { interrupt: true, liveText: '닷패드 연결 취소' }); return; }
+        if (!ble) { setDpStatus(false); speak(t('dp.cancelled'), { interrupt: true, liveText: t('dp.cancelledLive') }); return; }
         var dev = await sdk.connectBleDevice(ble);
         if (dev) {
           device = dev;
           if (!connected) {
             connected = true; lastSentHex = ''; setDpStatus(true);
-            speak('닷패드가 연결되었어요.', { interrupt: true, liveText: '닷패드 연결 성공' });
+            speak(t('dp.connectedFull'), { interrupt: true, liveText: t('dp.connectedLive') });
           }
           if (lastHex) pushHex(lastHex);
         } else {
           setDpStatus(false);
-          speak('닷패드 연결에 실패했어요. 기기를 확인하고 다시 시도해 주세요.', { interrupt: true, liveText: '닷패드 연결 실패' });
+          speak(t('dp.connectFailedRetryFull'), { interrupt: true, liveText: t('dp.connectFailedLive') });
         }
       } catch (e) {
         setDpStatus(false);
-        speak('닷패드 연결을 완료하지 못했어요. 다시 시도해 주세요.', { interrupt: true, liveText: '닷패드 연결 실패 또는 취소' });
+        speak(t('dp.connectIncomplete'), { interrupt: true, liveText: t('dp.connectIncompleteLive') });
       }
     }
     function pushHex(hex, force) {
@@ -2430,7 +2740,7 @@
         lastSentHex = hex;
       } catch (e) {
         lastSentHex = '';
-        speak('촉각 정보를 닷패드로 보내지 못했어요. 에프투를 눌러 다시 시도해 주세요.', { interrupt: true, liveText: '닷패드 촉각 전송 실패' });
+        speak(t('dp.tactileSendFailed'), { interrupt: true, liveText: t('dp.tactileSendFailedLive') });
       }
     }
 
@@ -2702,7 +3012,7 @@
       var tag = document.getElementById('turnTag');
       if (!tag) return;
       tag.classList.toggle('is-thinking', !!on);
-      if (on) tag.textContent = '탐험가 닷이 고민 중…';
+      if (on) tag.textContent = t('turn.thinking');
     }
     // 마지막 빛 촉각 강조: 연속 점멸은 실물 핀 갱신이 느리고 소음이 커서
     // 진입 시 1회 깜빡임(꺼짐 프레임 → 복원)으로 제한한다.
@@ -2748,8 +3058,8 @@
     function renderPlay() {
       document.getElementById('countBig').textContent = S.sticks;
       var tag = document.getElementById('turnTag');
-      if (S.turn === 'you') { tag.textContent = '당신 차례'; tag.className = 'turn-tag you'; }
-      else { tag.textContent = '탐험가 닷 차례'; tag.className = 'turn-tag dot'; }
+      if (S.turn === 'you') { tag.textContent = t('turn.you'); tag.className = 'turn-tag you'; }
+      else { tag.textContent = t('turn.dot'); tag.className = 'turn-tag dot'; }
       // 차례가 실제로 바뀐 렌더에서만 등장 애니메이션(매 렌더 재생 방지)
       if (prevRenderedTurn !== S.turn && !motionReduced()) tag.classList.add('is-enter');
       prevRenderedTurn = S.turn;
@@ -2766,11 +3076,11 @@
       var takeButton = document.getElementById('takeBtn');
       takeButton.disabled = !canAct;
       var takeLabel = takeButton.querySelector('span');
-      if (takeLabel) takeLabel.textContent = S.choice + '개 가져가기';
+      if (takeLabel) takeLabel.textContent = tf('take.label', S.choice);
       c1.disabled = !canAct;
       c2.disabled = !canAct || maxT < 2;
       document.getElementById('pins').setAttribute('aria-label',
-        '남은 스틱 ' + S.sticks + '개, ' + (S.turn === 'you' ? '당신' : '탐험가 닷') + ' 차례, 현재 선택 ' + S.choice + '개' + (S.sticks === 1 ? ', 마지막 빛이 중앙에 나타났습니다' : ''));
+        tf('pins.ariaLabel', S.sticks, (S.turn === 'you' ? t('turn.youShort') : t('turn.dotShort')), S.choice) + (S.sticks === 1 ? t('pins.ariaLabelLast') : ''));
       var previewWrap = document.querySelector('#screenPlay .preview-wrap');
       if (previewWrap) previewWrap.classList.toggle('is-last', S.sticks === 1);
 
@@ -2791,7 +3101,7 @@
       S.sticks = START_COUNT; S.turn = 'you'; S.choice = 1; S.winner = null; S.busy = false; S.tactileMode = '';
       show('play'); renderPlay();
       requestAnimationFrame(function () { document.getElementById('playH').focus(); });
-      speak('게임을 시작해요. 당신 차례입니다. 스틱 ' + START_COUNT + '개가 남았습니다. 1개가 선택되어 있습니다.' + hint(' 화살표 또는 숫자 1, 2로 개수를 고르고, 엔터를 눌러 가져가세요.'), { interrupt: true, liveText: '당신 차례입니다. 스틱 ' + START_COUNT + '개가 남았습니다. 1개가 선택되어 있습니다.' });
+      speak(tf('game.startSpeak', START_COUNT) + hint(t('game.startHint')), { interrupt: true, liveText: tf('game.startLive', START_COUNT) });
     }
 
     function setChoice(n) {
@@ -2803,7 +3113,7 @@
       renderPlay();
       sfx.arm(); // 시각 예고(stageArm)와 짝을 이루는 청각 틱
       var remain = S.sticks - n;
-      speak(n + '개 선택. 가져가면 ' + remain + '개가 남아요.', { interrupt: true, liveText: n + '개 선택' });
+      speak(tf('choice.selectSpeak', n, remain), { interrupt: true, liveText: tf('choice.selectLive', n) });
     }
 
     async function playerTake() {
@@ -2821,8 +3131,8 @@
         return;
       }
       S.busy = true; renderPlay();
-      setStatus('당신이 ' + take + '개를 가져갔어요. ' + S.sticks + '개 남았어요.');
-      await speak('당신이 ' + take + '개를 가져갔어요. ' + S.sticks + '개 남았어요.', { liveText: '당신이 ' + take + '개 가져감. ' + S.sticks + '개 남음.' });
+      setStatus(tf('you.tookStatus', take, S.sticks));
+      await speak(tf('you.tookStatus', take, S.sticks), { liveText: tf('you.tookLive', take, S.sticks) });
       if (gameGen === myGen && S.screen === 'play' && S.busy) aiTurn(myGen);
     }
 
@@ -2844,14 +3154,14 @@
         // 빛이 훅 꺼지고 잔불만 남는다 — 푸른 페이드 섬광과 하강음이 짝
         if (stickStageEl) stickStageEl.classList.add('is-extinguished');
         stageFlash('lose'); sfx.lose();
-        setStatus('탐험가 닷이 ' + take + '개를 가져갔어요.');
-        await speak('탐험가 닷이 마지막 ' + take + '개를 가져갔어요.', { liveText: '탐험가 닷이 마지막 스틱을 가져감.' });
+        setStatus(tf('dot.tookStatusLast', take));
+        await speak(tf('dot.tookSpeakLast', take), { liveText: t('dot.tookLiveLast') });
         if (gameGen === myGen && S.screen === 'play') endGame('dot');
         return;
       }
       S.turn = 'you'; S.busy = false; S.choice = 1; renderPlay();
-      setStatus('탐험가 닷이 ' + take + '개를 가져갔어요. ' + S.sticks + '개 남았어요. 당신 차례예요.');
-      speak('탐험가 닷이 ' + take + '개를 가져갔어요. ' + S.sticks + '개 남았어요. 이제 당신 차례예요.' + hint(' 1개 또는 2개를 고르세요.'), { liveText: '닷이 ' + take + '개 가져감. ' + S.sticks + '개 남음. 당신 차례.' });
+      setStatus(tf('dot.tookStatusContinue', take, S.sticks));
+      speak(tf('dot.tookSpeakContinue', take, S.sticks) + hint(t('hint.chooseAmount')), { liveText: tf('dot.tookLiveContinue', take, S.sticks) });
     }
 
     function waitForTactileReading() {
@@ -2861,29 +3171,29 @@
     function showRetryTactile() {
       if (S.screen !== 'result') return;
       S.tactileMode = 'retry';
-      document.getElementById('tactileDescription').textContent = '재도전을 안내하는 촉각 그래픽을 손끝으로 확인해 보세요.';
-      document.getElementById('pinsR').setAttribute('aria-label', '재도전을 안내하는 촉각 그래픽');
+      document.getElementById('tactileDescription').textContent = t('result.tactileDescRetry');
+      document.getElementById('pinsR').setAttribute('aria-label', t('result.pinsAriaRetry'));
       renderTactile();
-      announceLive('닷패드에 재도전 촉각 안내가 표시되었습니다.');
+      announceLive(t('result.retryTactileLive'));
     }
 
     async function showWinResult() {
       var myGen = gameGen;
       var resultScreen = document.getElementById('screenResult');
       resultScreen.dataset.result = 'win';
-      document.getElementById('resultBadge').textContent = '마지막 빛 획득';
+      document.getElementById('resultBadge').textContent = t('result.badgeWin');
       document.getElementById('resultEyebrow').textContent = 'THE LAST LIGHT IS YOURS';
-      document.getElementById('resultH').textContent = '마지막 빛을 찾았어요!';
-      document.getElementById('resultText').textContent = '당신이 마지막 닷 스틱을 가져왔어요. 특별한 빛이 숲 전체에 퍼지기 시작했어요.';
-      document.getElementById('resultHint').textContent = '이번에 사용한 전략을 기억해 보세요. 상대에게 3·6·9개의 스틱을 남기면 유리해요.';
-      document.getElementById('tactileDescription').textContent = '승리를 나타내는 트로피 촉각 그래픽을 손끝으로 확인해 보세요.';
-      document.getElementById('pinsR').setAttribute('aria-label', '승리를 나타내는 트로피 촉각 그래픽');
-      document.getElementById('againLabel').textContent = '한 번 더 빛 찾기';
+      document.getElementById('resultH').textContent = t('result.titleWin');
+      document.getElementById('resultText').textContent = t('result.textWin');
+      document.getElementById('resultHint').textContent = t('result.hintWin');
+      document.getElementById('tactileDescription').textContent = t('result.tactileDescWin');
+      document.getElementById('pinsR').setAttribute('aria-label', t('result.pinsAriaWin'));
+      document.getElementById('againLabel').textContent = t('result.againWin');
       S.tactileMode = 'trophy';
       renderTactile();
       resetResultMenu();
       await Promise.all([
-        speak('마지막 빛을 찾았어요! 당신이 마지막 닷 스틱을 가져왔습니다. 닷패드에 트로피가 표시됩니다. 숲에 특별한 빛이 퍼졌어요. 다시 도전하려면 엔터 또는 닷패드 기능키 3을 누르세요.', { interrupt: true, liveText: '승리. 닷패드에 트로피 촉각 그래픽이 표시됩니다.' }),
+        speak(t('result.winSpeak'), { interrupt: true, liveText: t('result.winSpeakLive') }),
         waitForTactileReading()
       ]);
       if (gameGen === myGen && S.screen === 'result' && S.winner === 'you') showRetryTactile();
@@ -2893,19 +3203,19 @@
       var myGen = gameGen;
       var resultScreen = document.getElementById('screenResult');
       resultScreen.dataset.result = 'lose';
-      document.getElementById('resultBadge').textContent = '탐험가 닷의 발견';
+      document.getElementById('resultBadge').textContent = t('result.badgeLose');
       document.getElementById('resultEyebrow').textContent = 'THE LAST LIGHT WAS FOUND';
-      document.getElementById('resultH').textContent = '닷이 먼저 찾았어요!';
-      document.getElementById('resultText').textContent = '탐험가 닷이 마지막 빛을 먼저 발견했어요. 하지만 이번 탐험에서 빛의 규칙을 알아냈습니다.';
-      document.getElementById('resultHint').textContent = '3의 배수가 열쇠예요. 상대에게 3·6·9개의 스틱을 남겨 보세요.';
-      document.getElementById('tactileDescription').textContent = '실패를 나타내는 금이 간 방패 촉각 그래픽을 손끝으로 확인해 보세요.';
-      document.getElementById('pinsR').setAttribute('aria-label', '실패를 나타내는 금이 간 방패 촉각 그래픽');
-      document.getElementById('againLabel').textContent = '다시 도전하기';
+      document.getElementById('resultH').textContent = t('result.titleLose');
+      document.getElementById('resultText').textContent = t('result.textLose');
+      document.getElementById('resultHint').textContent = t('result.hintLose');
+      document.getElementById('tactileDescription').textContent = t('result.tactileDescLose');
+      document.getElementById('pinsR').setAttribute('aria-label', t('result.pinsAriaLose'));
+      document.getElementById('againLabel').textContent = t('result.againLose');
       S.tactileMode = 'shield';
       renderTactile();
       resetResultMenu();
       await Promise.all([
-        speak('탐험가 닷이 마지막 빛을 먼저 찾았어요. 닷패드에 금이 간 방패가 표시됩니다. 하지만 빛의 규칙을 발견했습니다. 상대에게 3, 6, 9개의 스틱을 남겨 보세요. 다시 도전하려면 엔터 또는 닷패드 기능키 3을 누르세요.', { interrupt: true, liveText: '패배. 닷패드에 금이 간 방패 촉각 그래픽이 표시됩니다.' }),
+        speak(t('result.loseSpeak'), { interrupt: true, liveText: t('result.loseSpeakLive') }),
         waitForTactileReading()
       ]);
       if (gameGen === myGen && S.screen === 'result' && S.winner === 'dot') showRetryTactile();
@@ -2932,12 +3242,12 @@
     // 결과 화면 촉각 그래픽 재출력: F2 키와 "닷패드로 다시 출력" 버튼이 공유하는 로직.
     function replayTactileResult() {
       if (lastHex) pushHex(lastHex, true);
-      speak(S.tactileMode === 'retry' ? '재도전 촉각 안내를 다시 보냈어요.' : '결과 촉각 그래픽을 다시 보냈어요.', { interrupt: true });
+      speak(S.tactileMode === 'retry' ? t('result.replayRetrySpeak') : t('result.replayDefaultSpeak'), { interrupt: true });
     }
 
     function replayTactilePlay() {
       if (lastHex) pushHex(lastHex, true);
-      speak(connected ? '현재 스틱 촉각 정보를 닷패드로 다시 보냈어요.' : '닷패드가 연결되면 현재 스틱 촉각 정보를 보낼 수 있어요.', { interrupt: true });
+      speak(connected ? t('play.tactileReplaySpeak') : t('play.tactileReplayNotConnected'), { interrupt: true });
     }
 
     // ── 결과 화면 메뉴 이동 (다시 도전 / 난이도 바꾸기 / 다시 듣기 / 촉각 다시 출력) ────
@@ -2946,12 +3256,12 @@
     // 아래 키보드 핸들러를 그대로 타기 때문(중복 배선 방지).
     var resultButtons = [];
     var resultButtonIndex = 0;
-    var RESULT_BTN_NAMES = ['다시 도전', '난이도 바꾸기', '결과 다시 듣기', '촉각 다시 출력'];
+    var RESULT_BTN_KEYS = ['result.menu.retry', 'result.menu.changeDiff', 'result.menu.replay', 'result.menu.tactile'];
     function moveResultMenu(dir) {
       if (!resultButtons.length) return;
       resultButtonIndex = (resultButtonIndex + dir + resultButtons.length) % resultButtons.length;
       resultButtons[resultButtonIndex].focus();
-      speak(RESULT_BTN_NAMES[resultButtonIndex] + ' 선택', { interrupt: true });
+      speak(tf('result.menuSelectSpeak', t(RESULT_BTN_KEYS[resultButtonIndex])), { interrupt: true });
     }
     function activateResultMenu() {
       if (!resultButtons.length) return;
@@ -2966,7 +3276,7 @@
 
     // ── 난이도 선택 (시작 화면) ───────────────────────────────────────────
     var DIFFS = ['easy', 'normal', 'hard'];
-    var DIFF_NAME = { easy: '연습', normal: '대결', hard: '고수' };
+    function diffName(d) { return t('diff.' + d); }
     function setDiff(d, silent) {
       S.diff = d;
       var btns = document.querySelectorAll('.diff');
@@ -2978,7 +3288,7 @@
         b.tabIndex = 0;
         if (checked) focusTarget = b;
       });
-      if (!silent) speak('난이도 ' + DIFF_NAME[d] + '.', { interrupt: true, liveText: '난이도 ' + DIFF_NAME[d] });
+      if (!silent) speak(tf('diff.announceSpeak', diffName(d)), { interrupt: true, liveText: tf('diff.announceLive', diffName(d)) });
     }
     function cycleDiff(dir) {
       var i = DIFFS.indexOf(S.diff);
@@ -2992,14 +3302,12 @@
 
     // ── 도움말 ─────────────────────────────────────────────────────────────
     function helpText() {
-      return '닷 스틱 놀이. 빛나는 스틱 ' + START_COUNT + '개에서 시작해요. 당신과 탐험가 닷이 번갈아, 한 번에 1개 또는 2개를 가져가요. 마지막 스틱을 가져가는 사람이 이겨요. '
-        + '조작 방법. 왼쪽 오른쪽 화살표로 가져갈 개수를 정하고, 엔터로 가져가요. 에프원은 지금 상태 다시 듣기, 에프투는 닷패드에 촉각을 다시 보내기, 에프쓰리는 도움말, 에프포는 새 게임이에요. '
-        + '닷패드에서는 패닝키 좌우로 개수를 정하고 기능키 3으로 가져가요.';
+      return tf('help.textPart1', START_COUNT) + t('help.textPart2') + t('help.textPart3');
     }
 
     // 인트로(타이틀) 화면 첫 안내 음성. 안내 다시 듣기 버튼에서도 재사용.
     function speakIntro() {
-      speak('닷 스틱 게임. 깊은 숲 속, 빛나는 닷 스틱 ' + START_COUNT + '개가 놓여 있어요. 당신과 탐험가 닷이 번갈아, 한 번에 1개 또는 2개를 가져가요. 마지막 스틱을 가져가는 사람이 이겨요. 화살표로 난이도를 고르고 엔터로 시작하세요.', { interrupt: true, liveText: '닷 스틱 게임 시작 화면. 난이도를 고르고 게임 시작 버튼을 누르세요.' });
+      speak(tf('intro.speak', START_COUNT), { interrupt: true, liveText: t('intro.speakLive') });
     }
 
     function setAccessibilityPanel(open) {
@@ -3015,7 +3323,7 @@
       if (!panel) return;
       var open = panel.hidden;
       setAccessibilityPanel(open);
-      if (open) announceLive('접근성 설정을 열었습니다.');
+      if (open) announceLive(t('accessibility.openedLive'));
     }
 
     // ── 고대비 모드 (수동 토글, localStorage 저장) ─────────────────────────
@@ -3025,14 +3333,14 @@
       var btn = document.getElementById('highContrastBtn');
       if (btn) {
         btn.setAttribute('aria-pressed', String(on));
-        btn.textContent = on ? '고대비 모드 끄기' : '고대비 모드 켜기';
+        btn.textContent = on ? t('btn.hcOff') : t('btn.hcOn');
       }
     }
     function toggleHighContrast() {
       var on = !document.documentElement.classList.contains('hc-mode');
       applyHighContrast(on);
       try { localStorage.setItem(HC_KEY, on ? '1' : '0'); } catch (e) {}
-      speak(on ? '고대비 모드를 켰어요.' : '고대비 모드를 껐어요.', { interrupt: true, liveText: on ? '고대비 모드 켜짐' : '고대비 모드 꺼짐' });
+      speak(on ? t('hc.onSpeak') : t('hc.offSpeak'), { interrupt: true, liveText: on ? t('hc.onLive') : t('hc.offLive') });
     }
     function initHighContrast() {
       var saved = '0';
@@ -3065,7 +3373,7 @@
       document.documentElement.classList.add('modal-open');
       var panel = m.querySelector('.modal__panel');
       requestAnimationFrame(function () { if (panel) panel.focus(); });
-      var msg = helpText() + ' 이 안내는 이스케이프 키 또는 닫기 버튼으로 닫습니다.';
+      var msg = helpText() + t('help.closeHint');
       speak(msg, { interrupt: true, liveText: msg });
     }
     function closeHelp() {
@@ -3086,7 +3394,7 @@
       }
       if (back && back.focus) back.focus();
       helpReturnFocus = null;
-      announceLive('게임 방법 안내를 닫았습니다.');
+      announceLive(t('help.closedLive'));
     }
     // 모달 밖으로 포커스가 새어 나가면 다시 안으로 끌어온다(탭/시프트+탭 트랩).
     document.addEventListener('focusin', function (e) {
@@ -3147,7 +3455,7 @@
       }
       if (S.screen === 'play') {
         if (k === 'F1') { replay(); return; }
-        if (k === 'F2') { if (lastHex) pushHex(lastHex, true); speak(connected ? '닷패드에 촉각을 다시 보냈어요.' : '지금 남은 스틱은 ' + S.sticks + '개예요.', { interrupt: true }); return; }
+        if (k === 'F2') { if (lastHex) pushHex(lastHex, true); speak(connected ? t('dp.tactileResent') : tf('play.sticksRemainingTemplate', S.sticks), { interrupt: true }); return; }
         if (k === 'F4') { startGame(); return; }
         if (k === '1' || k === 'ArrowLeft' || k === 'ArrowUp') setChoice(1);
         else if (k === '2' || k === 'ArrowRight' || k === 'ArrowDown') setChoice(2);
@@ -3201,7 +3509,7 @@
         var active = document.querySelector('.diff[aria-checked="true"]');
         if (active) active.focus(); else document.getElementById('startBtn').focus();
       });
-      speak('난이도 선택 화면입니다. 화살표 또는 닷패드 패닝키로 난이도를 선택하세요.', { interrupt: true, liveText: '난이도 선택 화면' });
+      speak(t('changeDiff.speak'), { interrupt: true, liveText: t('changeDiff.speakLive') });
     });
     document.getElementById('replayResultBtn').addEventListener('click', function () { replay(); });
     document.getElementById('tactileReplayBtn').addEventListener('click', function () { replayTactileResult(); });
@@ -3242,8 +3550,8 @@
         if (playScreen) playScreen.classList.toggle('preview-open', !collapsed);
         if (stage) stage.classList.toggle('has-expanded-preview', !collapsed);
         toggle.setAttribute('aria-expanded', String(!collapsed));
-        toggle.textContent = collapsed ? '미리보기 펼치기' : '미리보기 접기';
-        if (!silent) speak(collapsed ? '닷패드 미리보기를 접었어요.' : '닷패드 미리보기를 펼쳤어요.', { interrupt: true });
+        toggle.textContent = collapsed ? t('preview.toggleExpand') : t('preview.toggleCollapse');
+        if (!silent) speak(collapsed ? t('preview.collapsedSpeak') : t('preview.expandedSpeak'), { interrupt: true });
       }
       toggle.addEventListener('click', function () {
         setCollapsed(!wrap.classList.contains('is-collapsed'));
@@ -3297,11 +3605,58 @@
       }
     })();
 
+    // ── 언어 전환 시 화면에 이미 그려진 동적 텍스트 갱신 ────────────────────
+    // data-i18n류는 applyI18n()이 처리하지만, JS가 textContent/aria-label을
+    // 직접 써넣는 요소(차례 태그·닷패드 상태·결과 문구·음성 버튼 등)는
+    // 여기서 현재 상태 그대로 다시 그린다. 말풍선(speak)은 다시 재생하지 않는다.
+    function refreshResultTexts() {
+      if (S.winner === 'you') {
+        document.getElementById('resultBadge').textContent = t('result.badgeWin');
+        document.getElementById('resultH').textContent = t('result.titleWin');
+        document.getElementById('resultText').textContent = t('result.textWin');
+        document.getElementById('resultHint').textContent = t('result.hintWin');
+        document.getElementById('againLabel').textContent = t('result.againWin');
+      } else if (S.winner === 'dot') {
+        document.getElementById('resultBadge').textContent = t('result.badgeLose');
+        document.getElementById('resultH').textContent = t('result.titleLose');
+        document.getElementById('resultText').textContent = t('result.textLose');
+        document.getElementById('resultHint').textContent = t('result.hintLose');
+        document.getElementById('againLabel').textContent = t('result.againLose');
+      }
+      var td = document.getElementById('tactileDescription');
+      var pinsR = document.getElementById('pinsR');
+      if (td && pinsR) {
+        if (S.tactileMode === 'retry') { td.textContent = t('result.tactileDescRetry'); pinsR.setAttribute('aria-label', t('result.pinsAriaRetry')); }
+        else if (S.tactileMode === 'trophy') { td.textContent = t('result.tactileDescWin'); pinsR.setAttribute('aria-label', t('result.pinsAriaWin')); }
+        else if (S.tactileMode === 'shield') { td.textContent = t('result.tactileDescLose'); pinsR.setAttribute('aria-label', t('result.pinsAriaLose')); }
+      }
+    }
+    function retranslateDynamic() {
+      setDpStatus(connected);
+      if (S.screen === 'play') renderPlay();
+      if (S.screen === 'result') refreshResultTexts();
+      var voiceToggleBtn = document.getElementById('voiceToggleBtn');
+      if (voiceToggleBtn) voiceToggleBtn.textContent = gameVoiceEnabled ? t('voice.toggleOff') : t('voice.toggleOn');
+      var voiceRateBtn = document.getElementById('voiceRateBtn');
+      if (voiceRateBtn) voiceRateBtn.textContent = tf('voice.rateLabel', t(VOICE_RATE_KEYS[voiceRateIndex]));
+      var voiceDetailBtn = document.getElementById('voiceDetailBtn');
+      if (voiceDetailBtn) voiceDetailBtn.textContent = voiceDetail === 'brief' ? t('btn.voiceDetailBrief') : t('btn.voiceDetailFull');
+      var highContrastBtn = document.getElementById('highContrastBtn');
+      if (highContrastBtn) highContrastBtn.textContent = document.documentElement.classList.contains('hc-mode') ? t('btn.hcOff') : t('btn.hcOn');
+      var previewToggleBtn = document.getElementById('previewToggleBtn');
+      var previewWrap = document.querySelector('#screenPlay .preview-wrap');
+      if (previewToggleBtn && previewWrap) {
+        previewToggleBtn.textContent = previewWrap.classList.contains('is-collapsed') ? t('preview.toggleExpand') : t('preview.toggleCollapse');
+      }
+    }
+
     // ── 시작 ───────────────────────────────────────────────────────────────
     initSdk();
     initHighContrast();
     initVoiceDetail();
     loadTactileAssets();
+    applyI18n();
+    retranslateDynamic();
     show('title');
     setDiff('normal', true);
     // 시작 화면 촉각: 스틱 10개 미리 보여주기
