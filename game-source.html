@@ -8,6 +8,8 @@
   <!-- 닷게임즈 공용 음성 표준(TW_TTS). speechSynthesis 직접 호출은 임베드에서 불안정하므로
        TW_TTS 우선, 로드 실패 시에만 브라우저 음성으로 폴백한다. -->
   <script src="https://dot-games-host.vercel.app/tts.js"></script>
+  <!-- Dot Tunes(닷패드 Windows 앱)가 켜져 있으면 그쪽으로 닷패드를 쓰는 공용 스크립트 -->
+  <script src="dot-tunes-link.js"></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2041,6 +2043,8 @@
       'dp.connected': { ko: '연결됨', en: 'Connected', ja: '接続済み' },
       'dp.disconnected': { ko: '미연결', en: 'Not connected', ja: '未接続' },
       'dp.connecting': { ko: '닷패드 연결 중', en: 'Connecting Dot Pad…', ja: 'ドットパッド接続中…' },
+      'dp.viaTunes': { ko: 'Dot Tunes로 연결됨', en: 'Connected via Dot Tunes', ja: 'Dot Tunes経由で接続済み' },
+      'dp.tunesWaiting': { ko: 'Dot Tunes에서 닷패드를 기다리는 중', en: 'Waiting for a Dot Pad in Dot Tunes', ja: 'Dot Tunesでドットパッドを待っています' },
       'dp.ariaLabelTemplate': { ko: '닷패드 {0}', en: 'Dot Pad {0}', ja: 'ドットパッド {0}' },
       'title.eyebrow': { ko: '전략 놀이 · 촉각 게임', en: 'Strategy Game · Tactile Game', ja: '戦略ゲーム・タクタイルゲーム' },
       'title.tagline': {
@@ -2202,6 +2206,8 @@
       'dp.connectFailedRetryFull': { ko: '닷패드 연결에 실패했어요. 기기를 확인하고 다시 시도해 주세요.', en: 'Failed to connect the Dot Pad. Check the device and try again.', ja: 'ドットパッドの接続に失敗しました。機器を確認して再度お試しください。' },
       'dp.connectIncomplete': { ko: '닷패드 연결을 완료하지 못했어요. 다시 시도해 주세요.', en: 'Could not complete the Dot Pad connection. Please try again.', ja: 'ドットパッドの接続を完了できませんでした。再度お試しください。' },
       'dp.connectIncompleteLive': { ko: '닷패드 연결 실패 또는 취소', en: 'Dot Pad connection failed or cancelled', ja: 'ドットパッド接続失敗またはキャンセル' },
+      'dp.tunesConnectedFull': { ko: 'Dot Tunes로 닷패드가 연결되었어요.', en: 'Dot Pad connected via Dot Tunes.', ja: 'Dot Tunes経由でドットパッドが接続されました。' },
+      'dp.tunesWaitingFull': { ko: 'Dot Tunes에서 닷패드를 기다리는 중이에요. Dot Tunes에 닷패드를 연결하면 바로 이어져요.', en: 'Waiting for a Dot Pad in Dot Tunes. It will continue as soon as a Dot Pad is connected to Dot Tunes.', ja: 'Dot Tunesでドットパッドを待っています。Dot Tunesにドットパッドを接続するとすぐに続きます。' },
       'dp.tactileResent': { ko: '닷패드에 촉각을 다시 보냈어요.', en: 'Resent tactile data to the Dot Pad.', ja: 'ドットパッドにタクタイルを再送信しました。' },
       'play.sticksRemainingTemplate': { ko: '지금 남은 스틱은 {0}개예요.', en: '{0} sticks remain right now.', ja: '現在残っているスティックは{0}本です。' },
       'game.startSpeak': { ko: '게임을 시작해요. 당신 차례입니다. 스틱 {0}개가 남았습니다. 1개가 선택되어 있습니다.', en: 'Starting the game. It’s your turn. {0} sticks remain. 1 is currently selected.', ja: 'ゲームを開始します。あなたの番です。スティックは{0}本残っています。1本が選択されています。' },
@@ -2652,7 +2658,15 @@
 
     // ── 닷패드 연결 (인라인 SDK 사용, 하드웨어 없어도 게임은 완전 동작) ─────
     var sdk = null, device = null, connected = false, lastHex = '', lastSentHex = '';
+    var tunes = null, tunesWaiting = false, lastDpState = ''; // Dot Tunes 링크(있으면 SDK 직접 연결 대신 사용)
     var HW_MAP = {};
+    // 닷패드 키 → 기존 키보드 처리(직접 연결·Dot Tunes 공용)
+    function handlePadKey(key) {
+      var dom = HW_MAP[key];
+      if (dom) window.dispatchEvent(new KeyboardEvent('keydown', { key: dom, bubbles: true, cancelable: true }));
+    }
+    // 닷패드로 촉각을 낼 수 있는 상태인지(직접 연결 또는 Dot Tunes에 닷패드가 1대 이상)
+    function padReady() { return connected || !!(tunes && !tunesWaiting); }
     function initSdk() {
       if (typeof window.DotPadSDK === 'undefined') return;
       HW_MAP[KeyCodes.PanningLeft]  = 'ArrowLeft';
@@ -2665,6 +2679,7 @@
       sdk = new DotPadSDK();
       sdk.setCallBack(
         function (dev, code) {
+          if (tunes) return; // Dot Tunes 모드에서는 직접 연결 이벤트를 쓰지 않음
           if (code === DataCodes.Connected) {
             device = dev; connected = true; lastSentHex = ''; setDpStatus(true);
             speak(t('dp.connectedFull'), { interrupt: true, liveText: t('dp.connectedLive') });
@@ -2680,11 +2695,39 @@
             speak(t('dp.tactileSendFailed'), { interrupt: true, liveText: t('dp.tactileSendFailedLive') });
           }
         },
-        function (dev, key) {
-          var dom = HW_MAP[key];
-          if (dom) window.dispatchEvent(new KeyboardEvent('keydown', { key: dom, bubbles: true, cancelable: true }));
-        }
+        function (dev, key) { if (!tunes) handlePadKey(key); }
       );
+    }
+    // Dot Tunes(닷패드 Windows 앱)가 켜져 있으면 그쪽으로 닷패드를 쓴다. 없으면 기존 직접 연결 유지.
+    function refreshDpStatus() {
+      if (tunes) setDpStatus(!tunesWaiting, tunesWaiting ? t('dp.tunesWaiting') : t('dp.viaTunes'), tunesWaiting ? 'connecting' : 'connected');
+      else setDpStatus(connected);
+    }
+    function applyTunesStatus(waiting) {
+      tunesWaiting = waiting;
+      refreshDpStatus();
+      var key = waiting ? 'waiting' : 'on';
+      if (key === lastDpState) return; // 같은 상태를 반복해 읽지 않음
+      lastDpState = key;
+      if (waiting) speak(t('dp.tunesWaitingFull'), { interrupt: true, liveText: t('dp.tunesWaiting') });
+      else {
+        speak(t('dp.tunesConnectedFull'), { interrupt: true, liveText: t('dp.viaTunes') });
+        if (lastHex) pushHex(lastHex, true);
+      }
+    }
+    async function tryDotTunes() {
+      if (!window.DotTunesLink || tunes || connected) return false;
+      var link = await window.DotTunesLink.open({
+        onKey: function (keyCode) { handlePadKey(keyCode); },
+        onStatus: function (st) { if (tunes) applyTunesStatus(st.waiting); }
+      });
+      if (!link) return false;
+      if (connected) { link.close(); return false; } // 그사이 사용자가 직접 연결했으면 섞지 않음
+      tunes = link;
+      lastSentHex = '';
+      tunes.clear(); // 직접 연결 때의 displayAllDown()과 같은 시작
+      applyTunesStatus(link.waiting);
+      return true;
     }
     function setDpStatus(on, label, state) {
       // 상태는 문자열 내용(label) 파싱이 아니라 명시적 state 인자로 결정한다 —
@@ -2704,6 +2747,10 @@
       });
     }
     async function connectDot() {
+      if (tunes) { // Dot Tunes가 닷패드를 맡음 — 직접 연결과 섞지 않음
+        speak(tunesWaiting ? t('dp.tunesWaitingFull') : t('dp.tunesConnectedFull'), { interrupt: true });
+        return;
+      }
       if (!('bluetooth' in navigator) || !window.isSecureContext) {
         speak(t('dp.notSupported'), { interrupt: true });
         return;
@@ -2734,6 +2781,12 @@
     }
     function pushHex(hex, force) {
       lastHex = hex;
+      if (tunes) { // Dot Tunes: 화면 전체를 보냄(같은 화면 중복 전송은 Dot Tunes도 걸러 냄)
+        if (!force && hex === lastSentHex) return;
+        tunes.render(hex, null);
+        lastSentHex = hex;
+        return;
+      }
       if (!connected || !device || !sdk || (!force && hex === lastSentHex)) return;
       try {
         sdk.displayGraphicData(hex);
@@ -3247,7 +3300,7 @@
 
     function replayTactilePlay() {
       if (lastHex) pushHex(lastHex, true);
-      speak(connected ? t('play.tactileReplaySpeak') : t('play.tactileReplayNotConnected'), { interrupt: true });
+      speak(padReady() ? t('play.tactileReplaySpeak') : t('play.tactileReplayNotConnected'), { interrupt: true });
     }
 
     // ── 결과 화면 메뉴 이동 (다시 도전 / 난이도 바꾸기 / 다시 듣기 / 촉각 다시 출력) ────
@@ -3455,7 +3508,7 @@
       }
       if (S.screen === 'play') {
         if (k === 'F1') { replay(); return; }
-        if (k === 'F2') { if (lastHex) pushHex(lastHex, true); speak(connected ? t('dp.tactileResent') : tf('play.sticksRemainingTemplate', S.sticks), { interrupt: true }); return; }
+        if (k === 'F2') { if (lastHex) pushHex(lastHex, true); speak(padReady() ? t('dp.tactileResent') : tf('play.sticksRemainingTemplate', S.sticks), { interrupt: true }); return; }
         if (k === 'F4') { startGame(); return; }
         if (k === '1' || k === 'ArrowLeft' || k === 'ArrowUp') setChoice(1);
         else if (k === '2' || k === 'ArrowRight' || k === 'ArrowDown') setChoice(2);
@@ -3632,7 +3685,7 @@
       }
     }
     function retranslateDynamic() {
-      setDpStatus(connected);
+      refreshDpStatus();
       if (S.screen === 'play') renderPlay();
       if (S.screen === 'result') refreshResultTexts();
       var voiceToggleBtn = document.getElementById('voiceToggleBtn');
@@ -3652,6 +3705,7 @@
 
     // ── 시작 ───────────────────────────────────────────────────────────────
     initSdk();
+    tryDotTunes(); // 사용자 제스처 없이 바로 물어봐도 된다(Dot Tunes 명세)
     initHighContrast();
     initVoiceDetail();
     loadTactileAssets();
